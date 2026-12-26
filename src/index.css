@@ -143,12 +143,16 @@
   }
 
   .nav-link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
     transition: background-size 220ms ease-out;
   }
 
-  :is(a:hover, a:focus-visible) > .nav-link {
-    background-size: 100% 1px;
+  a[aria-current] > .nav-link {
+    color: var(--color-accent);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current]) > .nav-link {
+    background-size: 100% 2px;
   }
 
   .group:hover .project-name,

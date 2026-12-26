@@ -7,8 +7,8 @@ export function Experience() {
   const { language, t } = useTranslation();
 
   return (
-    <section id="experience" className="border-t border-line">
-      <div className="wrap py-16 md:py-24">
+    <section id="experience">
+      <div className="wrap pt-10 pb-16 md:pt-12 md:pb-24">
         <h2 className="section-title">{t.experience.title}</h2>
         {experience.map((workplace) => (
           <Reveal

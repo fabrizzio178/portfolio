@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 import { CV_URL } from '../data/links';
+import { useCurrentSection } from '../hooks/useCurrentSection';
 
 const SECTIONS = ['experience', 'projects', 'about', 'contact'] as const;
 
 export function Navbar() {
   const { language, setLanguage, t } = useTranslation();
+  const current = useCurrentSection(SECTIONS, useLocation().pathname);
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const other = language === 'es' ? 'en' : 'es';
@@ -28,6 +30,7 @@ export function Navbar() {
         <li key={id}>
           <Link
             to={{ pathname: '/', hash: id }}
+            aria-current={current === id ? 'location' : undefined}
             onClick={() => setIsOpen(false)}
             className="flex min-h-11 items-center px-3"
           >
