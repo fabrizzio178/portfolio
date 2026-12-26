@@ -87,11 +87,14 @@ export default function ProjectDetails() {
             <aside>
               <h2 className="text-xl">{t.projectDetail.tech}</h2>
               <ul className="mt-4 columns-2 gap-6 text-soft lg:columns-1">
-                {project.technologies.map((tech) => (
-                  <li key={tech} className="break-inside-avoid py-1">
-                    {tech}
-                  </li>
-                ))}
+                {project.technologies.map((item) => {
+                  const label = typeof item === 'string' ? item : item[language];
+                  return (
+                    <li key={label} className="break-inside-avoid py-1">
+                      {label}
+                    </li>
+                  );
+                })}
               </ul>
             </aside>
           </div>
@@ -99,7 +102,7 @@ export default function ProjectDetails() {
           {project.architecture && (
             <section>
               <h2 className="text-2xl md:text-3xl">{t.projectDetail.architecture}</h2>
-              <div className="mt-6 overflow-x-auto bg-surface" tabIndex={0}>
+              <div className="mt-6 overflow-x-auto rounded-xl bg-surface" tabIndex={0}>
                 <img
                   src={project.architecture[language]}
                   alt={`${t.projectDetail.architecture}: ${project.title[language]}`}

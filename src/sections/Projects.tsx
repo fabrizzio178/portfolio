@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PipelineRun } from '../components/PipelineRun';
+import { Reveal } from '../components/Reveal';
 import { ReviewRun } from '../components/ReviewRun';
 import { Tags } from '../components/Tags';
 import { projects } from '../data/projects';
@@ -15,38 +16,47 @@ export function Projects() {
       <div className="wrap py-16 md:py-28">
         <h2 className="section-title">{t.projects.title}</h2>
 
-        <article className="mt-12 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.55fr] lg:items-center">
+        <Reveal className="mt-12 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.55fr] lg:items-center">
           <Summary project={reviewAgent} />
           <ReviewRun />
-        </article>
+        </Reveal>
 
-        <article className="mt-20 grid gap-x-14 gap-y-8 md:mt-28 lg:grid-cols-[1.55fr_1fr] lg:items-center">
+        <Reveal className="mt-20 grid gap-x-14 gap-y-8 md:mt-28 lg:grid-cols-[1.55fr_1fr] lg:items-center">
           <Summary project={fintechNova} />
           <div className="min-w-0 lg:order-first">
             <PipelineRun />
           </div>
-        </article>
+        </Reveal>
 
         <h3 className="mt-20 text-2xl md:mt-28 md:text-3xl">{t.projects.more}</h3>
         <ul className="mt-6 border-t border-line">
           {others.map((project) => (
             <li key={project.id} className="border-b border-line">
-              <Link
-                to={`/project/${project.id}`}
-                className="group grid gap-x-10 gap-y-4 py-7 sm:grid-cols-[12rem_1fr] sm:items-center"
-              >
-                <img
-                  src={project.images[0].src}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[16/10] w-full max-w-72 bg-page object-cover object-top"
-                />
-                <div className="max-w-[42rem]">
-                  <h4 className="project-name text-xl md:text-2xl">{project.title[language]}</h4>
-                  <p className="mt-2">{project.shortDescription[language]}</p>
-                  <p className="mt-2 text-base text-soft">{project.technologies.slice(0, 5).join(', ')}</p>
-                </div>
-              </Link>
+              <Reveal>
+                <Link
+                  to={`/project/${project.id}`}
+                  className="group grid gap-x-10 gap-y-4 py-7 sm:grid-cols-[12rem_1fr] sm:items-center"
+                >
+                  <span className="block w-full max-w-72 overflow-hidden rounded-lg">
+                    <img
+                      src={project.images[0].src}
+                      alt=""
+                      loading="lazy"
+                      className="project-shot aspect-[16/10] w-full bg-page object-cover object-top"
+                    />
+                  </span>
+                  <div className="max-w-[42rem]">
+                    <h4 className="project-name text-xl md:text-2xl">{project.title[language]}</h4>
+                    <p className="mt-2">{project.shortDescription[language]}</p>
+                    <p className="mt-2 text-base text-soft">
+                      {project.technologies
+                        .slice(0, 5)
+                        .map((item) => (typeof item === 'string' ? item : item[language]))
+                        .join(', ')}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
             </li>
           ))}
         </ul>

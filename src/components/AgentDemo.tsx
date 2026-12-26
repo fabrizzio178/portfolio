@@ -57,7 +57,7 @@ export function AgentDemo() {
         <p className="mt-5 max-w-[42rem] text-lg">{t.demo.text}</p>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
-          <figure className="order-last min-w-0 border border-line bg-surface lg:order-first">
+          <figure className="order-last min-w-0 overflow-hidden rounded-xl border border-line bg-surface lg:order-first">
             <figcaption className="border-b border-line px-4 py-2.5 font-mono text-sm">{t.demo.file}</figcaption>
             <ol className="overflow-x-auto py-3 font-mono text-xs leading-6" tabIndex={0} aria-label={t.demo.file}>
               {CODE.map((code, index) => {
@@ -80,7 +80,7 @@ export function AgentDemo() {
             </ol>
           </figure>
 
-          <div className="border border-line bg-surface p-5">
+          <div className="rounded-xl border border-line bg-surface p-5">
             <div aria-live="polite">
               <h3 className={`text-xl ${decision === 'waiting' ? 'text-warn' : decision === 'approved' ? 'text-accent' : ''}`}>
                 {t.demo[decision]}
@@ -137,7 +137,7 @@ export function AgentDemo() {
 function Tag({ severity }: { severity: Severity }) {
   const { t } = useTranslation();
   return (
-    <span className={`inline-block px-1.5 text-sm font-semibold leading-5 ${severityStyle[severity]}`}>
+    <span className={`inline-block rounded px-1.5 text-sm font-semibold leading-5 ${severityStyle[severity]}`}>
       {t.demo.severity[severity]}
     </span>
   );

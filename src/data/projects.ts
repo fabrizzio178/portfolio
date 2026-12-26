@@ -38,7 +38,7 @@ export type Project = {
   // Problem and solution may contain blank lines; they render as paragraphs.
   problem: LocalizedString;
   solution: LocalizedString;
-  technologies: string[];
+  technologies: (string | LocalizedString)[];
   links: { url: string; label: LocalizedString }[];
   // Set when the code exists but cannot be linked.
   privateRepo?: boolean;
@@ -57,8 +57,8 @@ export const projects: Project[] = [
       en: 'PR Review Agent',
     },
     shortDescription: {
-      es: 'Revisa cada pull request para que una clave expuesta o una inyección SQL se frenen antes de llegar a producción. Si encuentra algo grave, decide una persona.',
-      en: 'It reviews every pull request so an exposed key or an SQL injection is caught before it reaches production. If it finds something serious, a person decides.',
+      es: 'Varios agentes de IA revisan cada pull request para que una clave expuesta o una inyección SQL se frenen antes de llegar a producción. Si encuentran algo grave, decide una persona.',
+      en: 'Several AI agents review every pull request so an exposed key or an SQL injection is caught before it reaches production. If they find something serious, a person decides.',
     },
     problem: {
       es: "Una clave que queda en el código o una consulta inyectable que pasa la revisión pueden terminar en una filtración de datos. Son errores mecánicos, pero encontrarlos a mano le lleva tiempo al equipo y es fácil que se escapen.\n\nQuería un revisor que no gastara de más en cambios chicos, que nunca hiciera pasar una falla propia por una revisión limpia y que dejara en manos de una persona lo que se publica cuando el hallazgo es grave.",
@@ -69,9 +69,9 @@ export const projects: Project[] = [
       en: "It runs inside GitHub Actions, so there is no server to maintain. A supervisor looks at which files changed and calls only the reviewers it needs. If the change is documentation, it calls none.\n\nThere are three reviewers and they work in parallel: static analysis with ruff, which uses no AI, one for security and one for architecture. Replies from the ones that use a model are validated against a schema. If one fails or runs out of quota, the review is marked as incomplete.\n\nWhen a finding is serious, the LangGraph graph pauses and saves its state, and the pull request only shows a notice. If someone approves, another job picks up from there without calling the model again.\n\nIt has 122 tests that run with no network. I also put together a set of planted mistakes to measure how many each agent finds. On the first run it found all nine, but it sometimes flagged one that wasn't there, so I adjusted the prompt.\n\nAny repository can use it as a reusable workflow. Later I adapted it to GitLab for the DevOps final project, with a verifier that tries to refute each finding and a mode that investigates failed pipelines. Those changes are in the reportes-ci branch.",
     },
     technologies: [
+      { es: 'Agentes de IA', en: 'AI agents' },
       'Python',
       'LangGraph',
-      'Gemini API',
       'GitHub Actions',
       'Pydantic',
       'SQLite',

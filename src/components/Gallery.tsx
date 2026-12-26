@@ -26,7 +26,7 @@ export function Gallery({ shots }: { shots: Shot[] }) {
                 type="button"
                 aria-label={`${t.projectDetail.enlarge}: ${shot.caption[language]}`}
                 onClick={() => setActive(index)}
-                className="block w-full cursor-zoom-in border border-line bg-surface hover:border-field"
+                className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface hover:border-field"
               >
                 <img
                   src={shot.src}
@@ -50,7 +50,7 @@ export function Gallery({ shots }: { shots: Shot[] }) {
           if (event.key === 'ArrowRight') move(1);
           if (event.key === 'ArrowLeft') move(-1);
         }}
-        className="m-auto max-h-[96vh] w-[min(96vw,90rem)] max-w-none bg-surface p-0 text-ink backdrop:bg-page/90"
+        className="m-auto max-h-[96vh] w-[min(96vw,90rem)] max-w-none rounded-xl bg-surface p-0 text-ink backdrop:bg-page/90"
       >
         {current && (
           <div className="p-3 sm:p-5">

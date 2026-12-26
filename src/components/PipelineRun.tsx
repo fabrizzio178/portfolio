@@ -40,7 +40,7 @@ export function PipelineRun() {
   const filled = run ? run.reached / (STEPS.length - 1) : 0;
 
   return (
-    <div ref={root} className="bg-page p-5 sm:p-7">
+    <div ref={root} className="rounded-xl bg-page p-5 sm:p-7">
       <p className="font-semibold">{copy.title}</p>
 
       <ol className="relative mt-5">
@@ -58,7 +58,7 @@ export function PipelineRun() {
             <li key={step} className="relative grid min-h-8 gap-x-4 py-1 pl-8 sm:grid-cols-[11rem_1fr]">
               <span
                 aria-hidden="true"
-                className={`absolute top-2.5 left-0 size-3 ${broke ? 'bg-danger' : reached ? 'bg-accent' : 'bg-field'}`}
+                className={`absolute top-2.5 left-0 size-3 rounded-full ${broke ? 'bg-danger' : reached ? 'bg-accent' : 'bg-field'}`}
               />
               <span className={`font-semibold ${broke ? 'text-danger' : ''}`}>{name}</span>
               <span className="text-base text-soft">{detail}</span>

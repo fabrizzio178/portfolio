@@ -1,5 +1,6 @@
+import { Reveal } from '../components/Reveal';
 import { Tags } from '../components/Tags';
-import { experience } from '../data/experience';
+import { education, experience } from '../data/experience';
 import { useTranslation } from '../i18n';
 
 export function Experience() {
@@ -10,7 +11,7 @@ export function Experience() {
       <div className="wrap py-16 md:py-24">
         <h2 className="section-title">{t.experience.title}</h2>
         {experience.map((workplace) => (
-          <div
+          <Reveal
             key={workplace.id}
             className="mt-12 grid gap-x-14 gap-y-8 border-t border-line pt-10 lg:grid-cols-[17rem_minmax(0,1fr)]"
           >
@@ -25,10 +26,13 @@ export function Experience() {
                 <li key={role.id} className="relative pb-14 pl-8 last:pb-0">
                   <span
                     aria-hidden="true"
-                    className={`absolute top-2 left-0 size-3 ${index === 0 ? 'bg-accent' : 'bg-field'}`}
+                    className={`absolute top-2 left-0 size-3 rounded-full ${index === 0 ? 'bg-accent' : 'bg-field'}`}
                   />
                   {index < workplace.roles.length - 1 && (
-                    <span aria-hidden="true" className="absolute top-7 -bottom-1 left-[5px] w-0.5 bg-line" />
+                    <span
+                      aria-hidden="true"
+                      className="path-line absolute top-7 -bottom-1 left-[5px] w-0.5 bg-accent/50"
+                    />
                   )}
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h4 className="text-xl md:text-2xl">{role.title[language]}</h4>
@@ -42,12 +46,25 @@ export function Experience() {
                       ))}
                     </ul>
                   )}
-                  {role.technologies && <Tags items={role.technologies} />}
+                  {role.skills && <Tags items={role.skills} />}
                 </li>
               ))}
             </ol>
-          </div>
+          </Reveal>
         ))}
+
+        <Reveal className="mt-12 border-t border-line pt-10">
+          <h3 className="text-2xl md:text-3xl">{t.experience.education}</h3>
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {education.map((entry) => (
+              <li key={entry.id} className="rounded-xl border border-line bg-surface p-6">
+                <h4 className="text-xl">{entry.title[language]}</h4>
+                <p className="mt-2 text-accent">{entry.period[language]}</p>
+                <p className="mt-3 text-soft">{entry.detail[language]}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

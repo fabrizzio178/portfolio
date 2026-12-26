@@ -8,7 +8,7 @@ const ACCESS_KEY = import.meta.env.VITE_FORM_ACCESS_KEY;
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 const fieldStyle =
-  'mt-1.5 block w-full rounded-[3px] border border-field bg-surface px-3 py-2.5 focus-visible:border-accent focus-visible:outline-offset-0';
+  'mt-1.5 block w-full rounded-lg border border-field bg-surface px-3 py-2.5 focus-visible:border-accent focus-visible:outline-offset-0';
 
 function Field({ label, ...props }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
@@ -90,7 +90,11 @@ export function Contact() {
           </label>
           {/* Web3Forms drops the message when this hidden box is ticked, which only bots do. */}
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-          <button type="submit" disabled={status === 'sending'} className="btn bg-accent text-page hover:bg-accent-strong disabled:opacity-60">
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="btn bg-accent text-page hover:bg-accent-strong disabled:opacity-60"
+          >
             {status === 'sending' ? t.contact.sending : t.contact.send}
           </button>
           <p role="status" className={status === 'error' ? 'text-danger' : 'text-accent'}>

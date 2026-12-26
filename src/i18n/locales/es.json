@@ -10,12 +10,16 @@
     "skip": "Ir al contenido"
   },
   "hero": {
-    "text": "Trabajo en el equipo de AI Automation de Naranja X y estudio Ingeniería en Sistemas en la UTN de Córdoba.",
+    "text": "Diseño y desarrollo sistemas backend y agentes de IA que hoy funcionan en producción. Trabajo con Python, NestJS, AWS y Azure, desde la arquitectura hasta el despliegue.",
     "projects": "Ver proyectos",
     "cv": "CV",
     "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás",
-    "role": "Software Engineer, backend y automatización con IA",
-    "contact": "Hablemos"
+    "role": "Software Engineer | Backend & Automatización con IA",
+    "contact": "Hablemos",
+    "greeting": "Hola, soy",
+    "name": "Fabrizzio",
+    "tagline": "Sistemas distribuidos, agentes de IA, automatización real.",
+    "current": "Actualmente en el equipo de AI Automation de Naranja X."
   },
   "demo": {
     "title": "Probá una revisión",
@@ -45,7 +49,8 @@
     }
   },
   "experience": {
-    "title": "Experiencia y estudios"
+    "title": "Experiencia",
+    "education": "Estudios"
   },
   "projects": {
     "title": "Proyectos",
@@ -100,11 +105,11 @@
         "result": "1 hallazgo"
       },
       "security": {
-        "name": "Seguridad",
+        "name": "Agente de seguridad",
         "result": "4 hallazgos"
       },
       "architecture": {
-        "name": "Arquitectura",
+        "name": "Agente de arquitectura",
         "result": "Se quedó sin cuota y lo avisa"
       }
     },

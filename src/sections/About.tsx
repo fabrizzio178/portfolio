@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal';
 import { stack } from '../data/experience';
 import { useTranslation } from '../i18n';
 
@@ -6,15 +7,15 @@ export function About() {
 
   return (
     <section id="about" className="wrap grid gap-x-16 gap-y-12 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr]">
-      <div>
+      <Reveal>
         <h2 className="section-title">{t.about.title}</h2>
         <div className="mt-8 max-w-[38rem] space-y-5 text-lg">
           <p>{t.about.p1}</p>
           <p>{t.about.p2}</p>
           <p>{t.about.p3}</p>
         </div>
-      </div>
-      <div>
+      </Reveal>
+      <Reveal delay={120}>
         <h3 className="text-2xl lg:mt-3">{t.about.stack}</h3>
         <dl className="mt-6">
           {stack.map((group) => (
@@ -24,7 +25,7 @@ export function About() {
             </div>
           ))}
         </dl>
-      </div>
+      </Reveal>
     </section>
   );
 }

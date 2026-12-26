@@ -29,9 +29,9 @@ export function Navbar() {
           <Link
             to={{ pathname: '/', hash: id }}
             onClick={() => setIsOpen(false)}
-            className="flex min-h-11 items-center px-3 hover:text-accent hover:underline underline-offset-4"
+            className="flex min-h-11 items-center px-3"
           >
-            {t.nav[id]}
+            <span className="nav-link">{t.nav[id]}</span>
           </Link>
         </li>
       ))}
@@ -40,9 +40,9 @@ export function Navbar() {
           href={CV_URL[language]}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-11 items-center px-3 hover:text-accent hover:underline underline-offset-4"
+          className="flex min-h-11 items-center px-3"
         >
-          {t.nav.cv}
+          <span className="nav-link">{t.nav.cv}</span>
         </a>
       </li>
     </>

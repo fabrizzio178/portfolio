@@ -6,7 +6,7 @@ export type Role = {
   period: LocalizedString;
   summary?: LocalizedString;
   highlights?: LocalizedString[];
-  technologies?: string[];
+  skills?: (string | LocalizedString)[];
 };
 
 export type Workplace = {
@@ -35,8 +35,8 @@ export const experience: Workplace[] = [
           en: 'Software Engineer',
         },
         period: {
-          es: 'Desde diciembre de 2026',
-          en: 'Since December 2026',
+          es: 'Desde diciembre de 2026, jornada completa',
+          en: 'Since December 2026, full time',
         },
         highlights: [
           {
@@ -47,8 +47,29 @@ export const experience: Workplace[] = [
             es: 'Desarrollo el backend, las APIs y los servidores MCP que los conectan con los sistemas de la empresa.',
             en: 'I build the backend, APIs and MCP servers that connect them to the company’s systems.',
           },
+          {
+            es: 'Participo en el diseño de los sistemas, desde la arquitectura en la nube hasta el despliegue.',
+            en: 'I take part in system design, from the cloud architecture to the deployment.',
+          },
+          {
+            es: 'Trabajo en equipo, con metodologías ágiles.',
+            en: 'I work as part of a team, using agile methods.',
+          },
         ],
-        technologies: ['Python', 'NestJS', 'MCP', 'AWS', 'Azure'],
+        skills: [
+          'Python',
+          'NestJS',
+          { es: 'APIs REST', en: 'REST APIs' },
+          'MCP',
+          { es: 'Agentes de IA', en: 'AI agents' },
+          'Kafka',
+          'OCR',
+          'Azure AI Search',
+          'AWS',
+          'Azure',
+          { es: 'Diseño de sistemas', en: 'System design' },
+          { es: 'Metodologías ágiles', en: 'Agile' },
+        ],
       },
       {
         id: 'intern',
@@ -57,8 +78,8 @@ export const experience: Workplace[] = [
           en: 'AI Automation Intern',
         },
         period: {
-          es: 'Junio a noviembre de 2026',
-          en: 'June to November 2026',
+          es: 'Junio a noviembre de 2026, jornada parcial',
+          en: 'June to November 2026, part time',
         },
         summary: {
           es: 'Mi primer trabajo en sistemas.',
@@ -78,28 +99,7 @@ export const experience: Workplace[] = [
             en: 'I built automation services on AWS and Azure.',
           },
         ],
-        technologies: ['Python', 'NestJS', 'Kafka', 'OCR', 'Azure AI Search', 'AWS'],
-      },
-    ],
-  },
-  {
-    id: 'estudios',
-    name: { es: 'Estudios', en: 'Education' },
-    detail: { es: 'UTN, Facultad Regional Córdoba.', en: 'Universidad Tecnológica Nacional (UTN), Córdoba.' },
-    roles: [
-      {
-        id: 'ingenieria',
-        title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
-        period: { es: '2023 a 2028, en curso', en: '2023 to 2028, in progress' },
-      },
-      {
-        id: 'analista',
-        title: { es: 'Analista Universitario de Sistemas', en: 'University Systems Analyst degree' },
-        period: { es: 'Título de 2026', en: 'Awarded in 2026' },
-        summary: {
-          es: 'Tesis aprobada con 10: Domus, una plataforma de gestión inmobiliaria.',
-          en: 'Thesis graded 10 out of 10: Domus, a property management platform.',
-        },
+        skills: ['Python', 'NestJS', 'Kafka', 'OCR', 'Azure AI Search', 'AWS'],
       },
     ],
   },
@@ -142,9 +142,27 @@ export const experience: Workplace[] = [
             en: 'I deployed it on Azure, with usage limits to protect the API and the model.',
           },
         ],
-        technologies: ['Node.js', 'PostgreSQL', 'Gemini', 'SSE', 'Azure App Service'],
+        skills: ['Node.js', 'PostgreSQL', 'LLMs', 'SSE', 'Azure App Service'],
       },
     ],
+  },
+];
+
+export const education: { id: string; title: LocalizedString; period: LocalizedString; detail: LocalizedString }[] = [
+  {
+    id: 'ingenieria',
+    title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
+    period: { es: '2023 a 2028, en curso', en: '2023 to 2028, in progress' },
+    detail: { es: 'UTN, Facultad Regional Córdoba.', en: 'Universidad Tecnológica Nacional (UTN), Córdoba.' },
+  },
+  {
+    id: 'analista',
+    title: { es: 'Analista Universitario de Sistemas', en: 'University Systems Analyst degree' },
+    period: { es: 'Título de 2026', en: 'Awarded in 2026' },
+    detail: {
+      es: 'UTN, Facultad Regional Córdoba. Tesis aprobada con 10: Domus, una plataforma de gestión inmobiliaria.',
+      en: 'UTN, Córdoba. Thesis graded 10 out of 10: Domus, a property management platform.',
+    },
   },
 ];
 

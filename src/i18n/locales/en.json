@@ -10,12 +10,16 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "text": "I work on the AI Automation team at Naranja X and study Information Systems Engineering at UTN in Córdoba, Argentina.",
+    "text": "I design and build backend systems and AI agents that run in production today. I work with Python, NestJS, AWS and Azure, from architecture to deployment.",
     "projects": "See projects",
     "cv": "Resume",
     "photoAlt": "Fabrizzio Sana on a balcony, with the buildings of Córdoba behind him",
-    "role": "Software Engineer, backend and AI automation",
-    "contact": "Get in touch"
+    "role": "Software Engineer | Backend & AI Automation",
+    "contact": "Get in touch",
+    "greeting": "Hi, I’m",
+    "name": "Fabrizzio",
+    "tagline": "Distributed systems, AI agents, real automation.",
+    "current": "Currently on the AI Automation team at Naranja X."
   },
   "demo": {
     "title": "Try a review",
@@ -45,7 +49,8 @@
     }
   },
   "experience": {
-    "title": "Experience and education"
+    "title": "Experience",
+    "education": "Education"
   },
   "projects": {
     "title": "Projects",
@@ -100,11 +105,11 @@
         "result": "1 finding"
       },
       "security": {
-        "name": "Security",
+        "name": "Security agent",
         "result": "4 findings"
       },
       "architecture": {
-        "name": "Architecture",
+        "name": "Architecture agent",
         "result": "Ran out of quota, and says so"
       }
     },

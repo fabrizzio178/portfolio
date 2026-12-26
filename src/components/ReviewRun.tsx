@@ -33,14 +33,14 @@ export function ReviewRun() {
   const stopped = phase === 'waiting' || decided;
 
   return (
-    <div ref={root} data-phase={phase} className="run bg-page p-5 sm:p-7">
+    <div ref={root} data-phase={phase} className="run rounded-xl bg-page p-5 sm:p-7">
       <p className="font-semibold">{copy.pullRequest}</p>
       <p className="text-base text-soft">{copy.file}</p>
 
       <ul className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-4">
         {REVIEWERS.map(({ id, seconds }) => (
           <li key={id}>
-            <span className="block h-1 overflow-hidden bg-raised">
+            <span className="block h-1 overflow-hidden rounded-full bg-raised">
               <span
                 className={`run-bar block h-full ${id === 'architecture' ? 'bg-warn' : 'bg-accent'}`}
                 style={{ '--run-time': `${seconds}s` } as React.CSSProperties}
