@@ -16,7 +16,7 @@ export function Projects() {
       <div className="wrap py-16 md:py-28">
         <h2 className="section-title">{t.projects.title}</h2>
 
-        <Reveal className="mt-12 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.55fr] lg:items-center">
+        <Reveal className="mt-12 grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.55fr] lg:items-center">
           <Summary project={reviewAgent} />
           <ReviewRun />
         </Reveal>
@@ -72,10 +72,14 @@ function Summary({ project }: { project: Project }) {
     <div>
       <h3 className="text-3xl md:text-4xl">{project.title[language]}</h3>
       <p className="mt-4 text-lg">{project.shortDescription[language]}</p>
-      <Tags items={project.technologies.slice(0, 5)} />
+      <Tags items={project.technologies.slice(0, 3)} />
       <p className="mt-6">
-        <Link to={`/project/${project.id}`} className="link">
-          {t.projects.open} {project.title[language]}
+        <Link
+          to={`/project/${project.id}`}
+          aria-label={`${t.projects.open}: ${project.title[language]}`}
+          className="link"
+        >
+          {t.projects.open}
         </Link>
       </p>
     </div>

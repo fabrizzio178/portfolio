@@ -5,6 +5,7 @@ export type Role = {
   title: LocalizedString;
   period: LocalizedString;
   summary?: LocalizedString;
+  // Text between ** is shown in bold.
   highlights?: LocalizedString[];
   skills?: (string | LocalizedString)[];
 };
@@ -61,14 +62,12 @@ export const experience: Workplace[] = [
           'NestJS',
           { es: 'APIs REST', en: 'REST APIs' },
           'MCP',
-          { es: 'Agentes de IA', en: 'AI agents' },
           'Kafka',
           'OCR',
           'Azure AI Search',
           'AWS',
           'Azure',
           { es: 'Diseño de sistemas', en: 'System design' },
-          { es: 'Metodologías ágiles', en: 'Agile' },
         ],
       },
       {
@@ -87,19 +86,18 @@ export const experience: Workplace[] = [
         },
         highlights: [
           {
-            es: 'Automaticé la carga de miles de documentos por mes, que antes se hacía a mano.',
-            en: 'I automated the intake of thousands of documents a month, which used to be done by hand.',
+            es: 'Automaticé la carga de **miles de documentos por mes**, que antes se hacía a mano.',
+            en: 'I automated the intake of **thousands of documents a month**, which used to be done by hand.',
           },
           {
-            es: 'Hice un servidor MCP para que un agente ayude a cargar facturas. Las consultas pasaron a tardar unas 7 veces menos.',
-            en: 'I built an MCP server that lets an agent help with invoice intake. Its queries now run roughly 7 times faster.',
+            es: 'Hice un servidor MCP para que un agente ayude a cargar facturas. Las consultas pasaron a tardar **unas 7 veces menos**.',
+            en: 'I built an MCP server that lets an agent help with invoice intake. Its queries now run **roughly 7 times faster**.',
           },
           {
             es: 'Desarrollé servicios de automatización en AWS y Azure.',
             en: 'I built automation services on AWS and Azure.',
           },
         ],
-        skills: ['Python', 'NestJS', 'Kafka', 'OCR', 'Azure AI Search', 'AWS'],
       },
     ],
   },

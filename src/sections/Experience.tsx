@@ -36,13 +36,15 @@ export function Experience() {
                   )}
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h4 className="text-xl md:text-2xl">{role.title[language]}</h4>
-                    <p className="text-soft">{role.period[language]}</p>
+                    <p className="text-base text-soft tabular-nums">{role.period[language]}</p>
                   </div>
                   {role.summary && <p className="mt-3 text-lg">{role.summary[language]}</p>}
                   {role.highlights && (
-                    <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 marker:text-accent">
+                    <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 text-ink/85 marker:text-accent">
                       {role.highlights.map((item) => (
-                        <li key={item.es}>{item[language]}</li>
+                        <li key={item.es}>
+                          <Highlight text={item[language]} />
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -67,5 +69,17 @@ export function Experience() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function Highlight({ text }: { text: string }) {
+  return text.split('**').map((part, index) =>
+    index % 2 ? (
+      <strong key={part} className="font-bold text-ink">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }

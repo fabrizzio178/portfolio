@@ -10,15 +10,15 @@
     "skip": "Ir al contenido"
   },
   "hero": {
-    "text": "Diseño y desarrollo sistemas backend y agentes de IA que hoy funcionan en producción. Trabajo con Python, NestJS, AWS y Azure, desde la arquitectura hasta el despliegue.",
+    "text": "Desarrollo sistemas distribuidos y agentes de IA que hoy funcionan en producción. Trabajo con Python, NestJS, AWS y Azure.",
     "projects": "Ver proyectos",
     "cv": "CV",
     "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás",
-    "role": "Software Engineer | Backend & Automatización con IA",
+    "role": "Software Engineer",
     "contact": "Hablemos",
     "greeting": "Hola, soy",
     "name": "Fabrizzio",
-    "tagline": "Sistemas distribuidos, agentes de IA, automatización real.",
+    "tagline": "Backend y automatización con IA",
     "current": "Actualmente en el equipo de AI Automation de Naranja X."
   },
   "demo": {
@@ -55,7 +55,7 @@
   "projects": {
     "title": "Proyectos",
     "more": "Otros proyectos",
-    "open": "Ver"
+    "open": "Explorar el proyecto"
   },
   "about": {
     "title": "Sobre mí",

@@ -47,6 +47,13 @@
     text-wrap: balance;
   }
 
+  /* Fraunces is for the big titles. Roles and small project names read better in the text face. */
+  h4 {
+    font-family: var(--font-sans);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
   button {
     cursor: pointer;
   }
@@ -113,12 +120,12 @@
 }
 
 @utility section-title {
-  font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
 }
 
 @layer components {
   .hero-title {
-    font-size: clamp(2.375rem, 1.75rem + 2.6vw, 3.75rem);
+    font-size: clamp(2.5rem, 1.2rem + 6vw, 5.5rem);
     line-height: 1.06;
     letter-spacing: -0.02em;
     text-wrap: wrap;
@@ -170,62 +177,54 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Hero: the greeting types itself while the rest comes in, one after another. */
   .enter {
-    animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .enter:nth-child(2) {
-    animation-delay: 120ms;
+    animation-delay: 60ms;
   }
 
   .enter:nth-child(3) {
-    animation-delay: 240ms;
+    animation-delay: 120ms;
   }
 
   .enter:nth-child(4) {
-    animation-delay: 340ms;
+    animation-delay: 170ms;
   }
 
   .enter:nth-child(5) {
-    animation-delay: 420ms;
+    animation-delay: 210ms;
   }
 
   .enter:nth-child(6) {
-    animation-delay: 500ms;
+    animation-delay: 250ms;
   }
 
   .enter-photo {
-    animation: grow 900ms 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: grow 550ms 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .typed {
     position: relative;
     clip-path: inset(-0.2em 100% -0.2em 0);
-    animation: type 1100ms 350ms steps(var(--chars)) forwards;
-  }
-
-  .hero-glow {
-    animation: drift 14s ease-in-out infinite alternate;
-  }
-
-  .pulse {
-    animation: pulse 2.4s ease-out infinite;
+    animation: type 800ms 250ms steps(var(--chars)) forwards;
   }
 
   .reveal {
     transition:
-      opacity 650ms ease-out,
-      transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      opacity 450ms ease-out,
+      transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .reveal[data-shown="false"] {
     opacity: 0;
-    transform: translateY(1.75rem);
+    transform: translateY(1.25rem);
   }
 
   /* The line between two roles draws itself once the block is in view. */
   .path-line {
     transform-origin: top;
-    transition: transform 1100ms 350ms ease-in-out;
+    transition: transform 700ms 200ms ease-in-out;
   }
 
   .reveal[data-shown="false"] .path-line {
@@ -238,7 +237,7 @@
 
   .group:hover .project-shot,
   .group:focus-visible .project-shot {
-    transform: scale(1.05);
+    transform: scale(1.03);
   }
 
   .project-name {
@@ -287,22 +286,5 @@
 @keyframes type {
   to {
     clip-path: inset(-0.2em 0 -0.2em 0);
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translate(-9rem, 5rem);
-  }
-}
-
-@keyframes pulse {
-  from {
-    box-shadow: 0 0 0 0 rgb(138 182 244 / 0.5);
-  }
-
-  70%,
-  to {
-    box-shadow: 0 0 0 0.5rem rgb(138 182 244 / 0);
   }
 }
