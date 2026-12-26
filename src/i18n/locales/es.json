@@ -61,7 +61,8 @@
     "title": "Sobre mí",
     "p1": "Empecé con Java y Spring en la facultad, armando microservicios. De ahí me quedó la costumbre de separar bien las responsabilidades, y hoy la aplico a los agentes: qué puede hacer cada uno, con qué datos y cuándo tiene que frenar.",
     "p2": "Me importa poder comprobar lo que hago. Prefiero un agente con tests, evaluaciones y límites claros antes que una demo que anda una vez.",
-    "p3": "Vivo en Córdoba, Argentina. Hablo español e inglés.",
+    "p3": "Jugué al fútbol durante toda la adolescencia, en un nivel muy competitivo. Ahí aprendí a ser constante y a tolerar la frustración, que para mí es lo que más hace falta para sostener algo difícil. También me ayudó a destrabar la carrera y seguir avanzando.",
+    "p4": "Vivo en Córdoba, Argentina. Hablo español e inglés.",
     "stack": "Con qué trabajo"
   },
   "projectDetail": {
@@ -93,7 +94,8 @@
     "send": "Enviar mensaje",
     "sending": "Enviando…",
     "success": "Mensaje enviado. Te respondo por mail.",
-    "error": "No se pudo enviar. Escribime directo a fabrizziosana10@gmail.com."
+    "error": "No se pudo enviar. Escribime directo a fabrizziosana10@gmail.com.",
+    "tooManyLinks": "Ese mensaje tiene demasiados links. Dejá tres como máximo y probá de nuevo."
   },
   "run": {
     "pullRequest": "Pull request #1",

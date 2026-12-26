@@ -5,7 +5,11 @@ import { useTranslation } from '../i18n';
 
 const ACCESS_KEY = import.meta.env.VITE_FORM_ACCESS_KEY;
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'links';
+
+// Real messages rarely carry more than a few links; spam usually does.
+const MAX_LINKS = 3;
+const LINK = /https?:\/\/|www\./gi;
 
 const fieldStyle =
   'mt-1.5 block w-full rounded-lg border border-field bg-surface px-3 py-2.5 focus-visible:border-accent focus-visible:outline-offset-0';
@@ -26,7 +30,16 @@ export function Contact() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const values = new FormData(form);
+    const read = (field: string) => String(values.get(field) ?? '').trim();
+    // The name goes in the subject, so it has to stay on one line.
+    const name = read('name').replace(/\s+/g, ' ');
+    const message = read('message');
+
+    if ((`${name} ${message}`.match(LINK) ?? []).length > MAX_LINKS) {
+      setStatus('links');
+      return;
+    }
 
     if (!ACCESS_KEY) {
       console.error('Missing VITE_FORM_ACCESS_KEY');
@@ -40,9 +53,12 @@ export function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          ...data,
+          name,
+          email: read('email'),
+          message,
+          ...(values.has('botcheck') && { botcheck: true }),
           access_key: ACCESS_KEY,
-          subject: `Portfolio: ${data.name}`,
+          subject: `Portfolio: ${name}`,
           from_name: 'Portfolio',
         }),
       });
@@ -82,11 +98,11 @@ export function Contact() {
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
-          <Field label={t.contact.name} name="name" autoComplete="name" />
-          <Field label={t.contact.email} name="email" type="email" autoComplete="email" />
+          <Field label={t.contact.name} name="name" autoComplete="name" maxLength={80} />
+          <Field label={t.contact.email} name="email" type="email" autoComplete="email" maxLength={120} />
           <label className="block font-medium">
             {t.contact.message}
-            <textarea required name="message" rows={5} minLength={5} className={`${fieldStyle} resize-y`} />
+            <textarea required name="message" rows={5} minLength={5} maxLength={3000} className={`${fieldStyle} resize-y`} />
           </label>
           {/* Web3Forms drops the message when this hidden box is ticked, which only bots do. */}
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
@@ -97,9 +113,10 @@ export function Contact() {
           >
             {status === 'sending' ? t.contact.sending : t.contact.send}
           </button>
-          <p role="status" className={status === 'error' ? 'text-danger' : 'text-accent'}>
+          <p role="status" className={status === 'error' || status === 'links' ? 'text-danger' : 'text-accent'}>
             {status === 'success' && t.contact.success}
             {status === 'error' && t.contact.error}
+            {status === 'links' && t.contact.tooManyLinks}
           </p>
         </form>
       </div>
