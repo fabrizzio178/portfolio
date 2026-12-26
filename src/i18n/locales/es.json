@@ -23,7 +23,7 @@
   },
   "demo": {
     "title": "Probá una revisión",
-    "text": "Estos son los hallazgos de una revisión real, sobre un archivo con errores puestos a propósito. Hay dos graves, así que el agente está esperando que alguien decida. ¿Qué hacés?",
+    "text": "Son los hallazgos de una revisión real, sobre un archivo con errores puestos a propósito. Dos de los cinco marcaban la misma línea, así que van juntos. Hay dos graves y el agente está esperando que alguien decida. ¿Qué hacés?",
     "linkPr": "Ver el pull request en GitHub",
     "file": "demo/payments.py",
     "waiting": "La revisión está en pausa",

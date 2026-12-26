@@ -105,7 +105,7 @@ export default function ProjectDetails() {
               <div className="mt-6 overflow-x-auto rounded-xl bg-surface" tabIndex={0}>
                 <img
                   src={project.architecture[language]}
-                  alt={`${t.projectDetail.architecture}: ${project.title[language]}`}
+                  alt={project.architectureAlt?.[language] ?? t.projectDetail.architecture}
                   width={1100}
                   height={520}
                   className="h-auto w-full min-w-[52rem]"

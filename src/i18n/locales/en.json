@@ -23,7 +23,7 @@
   },
   "demo": {
     "title": "Try a review",
-    "text": "These are the findings of a real review, on a file with mistakes planted on purpose. Two are serious, so the agent is waiting for someone to decide. What do you do?",
+    "text": "These are the findings of a real review, on a file with mistakes planted on purpose. Two of the five flagged the same line, so they are shown together. Two are serious, and the agent is waiting for someone to decide. What do you do?",
     "linkPr": "See the pull request on GitHub",
     "file": "demo/payments.py",
     "waiting": "The review is paused",

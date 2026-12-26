@@ -47,6 +47,8 @@ export type Project = {
   images: Shot[];
   // A diagram with text in it is provided once per language.
   architecture?: LocalizedString;
+  // Says what the diagram shows, for people who can’t see it.
+  architectureAlt?: LocalizedString;
 };
 
 export const projects: Project[] = [
@@ -57,16 +59,16 @@ export const projects: Project[] = [
       en: 'PR Review Agent',
     },
     shortDescription: {
-      es: 'Varios agentes de IA revisan cada pull request para que una clave expuesta o una inyección SQL se frenen antes de llegar a producción. Si encuentran algo grave, decide una persona.',
-      en: 'Several AI agents review every pull request so an exposed key or an SQL injection is caught before it reaches production. If they find something serious, a person decides.',
+      es: 'Varios agentes de IA revisan cada pull request para que una clave expuesta o una inyección SQL se frenen antes de llegar a producción. Si encuentran algo grave, la revisión no se publica hasta que una persona la apruebe.',
+      en: 'Several AI agents review every pull request so an exposed key or an SQL injection is caught before it reaches production. If they find something serious, the review isn’t posted until a person approves it.',
     },
     problem: {
       es: "Una clave que queda en el código o una consulta inyectable que pasa la revisión pueden terminar en una filtración de datos. Son errores mecánicos, pero encontrarlos a mano le lleva tiempo al equipo y es fácil que se escapen.\n\nQuería un revisor que no gastara de más en cambios chicos, que nunca hiciera pasar una falla propia por una revisión limpia y que dejara en manos de una persona lo que se publica cuando el hallazgo es grave.",
       en: "A key left in the code or an injectable query that gets past review can end in a data leak. They are mechanical mistakes, but finding them by hand takes the team time and they are easy to miss.\n\nI wanted a reviewer that doesn't overspend on small changes, never passes off its own failure as a clean review, and leaves it to a person to decide what gets published when a finding is serious.",
     },
     solution: {
-      es: "Corre dentro de GitHub Actions, así que no hay un servidor que mantener. Un supervisor mira qué archivos cambiaron y llama solo a los revisores que hacen falta. Si el cambio es de documentación, no llama a ninguno.\n\nLos revisores son tres y trabajan en paralelo: análisis estático con ruff, que no usa IA, uno de seguridad y uno de arquitectura. La respuesta de los que usan un modelo se valida contra un esquema. Si uno falla o se queda sin cuota, la revisión sale marcada como incompleta.\n\nCuando un hallazgo es grave, el grafo de LangGraph se pausa y guarda su estado, y en el pull request aparece solo un aviso. Si alguien aprueba, otro job sigue desde ahí sin volver a llamar al modelo.\n\nTiene 122 tests que corren sin red. También armé un conjunto de errores plantados para medir cuántos encuentra cada agente. En la primera corrida encontró los nueve, pero a veces marcaba uno que no existía, y por eso ajusté el prompt.\n\nCualquier repositorio lo puede usar como workflow reutilizable. Después lo adapté a GitLab para el trabajo final de DevOps, con un verificador que intenta refutar cada hallazgo y un modo que investiga pipelines caídos. Esos cambios están en la rama reportes-ci.",
-      en: "It runs inside GitHub Actions, so there is no server to maintain. A supervisor looks at which files changed and calls only the reviewers it needs. If the change is documentation, it calls none.\n\nThere are three reviewers and they work in parallel: static analysis with ruff, which uses no AI, one for security and one for architecture. Replies from the ones that use a model are validated against a schema. If one fails or runs out of quota, the review is marked as incomplete.\n\nWhen a finding is serious, the LangGraph graph pauses and saves its state, and the pull request only shows a notice. If someone approves, another job picks up from there without calling the model again.\n\nIt has 122 tests that run with no network. I also put together a set of planted mistakes to measure how many each agent finds. On the first run it found all nine, but it sometimes flagged one that wasn't there, so I adjusted the prompt.\n\nAny repository can use it as a reusable workflow. Later I adapted it to GitLab for the DevOps final project, with a verifier that tries to refute each finding and a mode that investigates failed pipelines. Those changes are in the reportes-ci branch.",
+      es: "Corre dentro de GitHub Actions, así que no hay un servidor que mantener. Un supervisor mira qué archivos cambiaron y llama solo a los revisores que hacen falta. Si el cambio es de documentación, no llama a ninguno.\n\nLos revisores son tres y trabajan en paralelo: análisis estático con ruff, que no usa IA, uno de seguridad y uno de arquitectura. Los de seguridad y arquitectura validan la respuesta del modelo contra un esquema. Si uno falla o se queda sin cuota, la revisión sale marcada como incompleta.\n\nCuando un hallazgo es grave, el grafo de LangGraph se pausa y guarda su estado, y en el pull request aparece solo un aviso. Si alguien aprueba, otro job sigue desde ahí sin volver a llamar al modelo.\n\nTiene 122 tests que corren sin red. También armé un conjunto de errores plantados para medir cuántos encuentra cada agente. En la primera corrida encontró los nueve, pero a veces marcaba uno que no existía, y por eso ajusté el prompt.\n\nCualquier repositorio lo puede usar como workflow reutilizable. Después lo adapté a GitLab para el trabajo final de DevOps, con un verificador que intenta refutar cada hallazgo y un modo que investiga pipelines caídos. Esos cambios están en la rama reportes-ci.",
+      en: "It runs inside GitHub Actions, so there is no server to maintain. A supervisor looks at which files changed and calls only the reviewers it needs. If the change is documentation, it calls none.\n\nThere are three reviewers and they work in parallel: static analysis with ruff, which uses no AI, one for security and one for architecture. The security and architecture agents validate the model’s output against a schema. If one fails or runs out of quota, the review is marked as incomplete.\n\nWhen a finding is serious, the LangGraph graph pauses and saves its state, and the pull request only shows a notice. If someone approves, another job picks up from there without calling the model again.\n\nIt has 122 tests that run with no network. I also put together a set of planted mistakes to measure how many each agent finds. On the first run it found all nine, but it sometimes flagged one that wasn't there, so I adjusted the prompt.\n\nAny repository can use it as a reusable workflow. Later I adapted it to GitLab for the DevOps final project, with a verifier that tries to refute each finding and a mode that investigates failed pipelines. Those changes are in the reportes-ci branch.",
     },
     technologies: [
       { es: 'Agentes de IA', en: 'AI agents' },
@@ -127,6 +129,10 @@ export const projects: Project[] = [
       },
     ],
     architecture: { es: agentArchitectureEs, en: agentArchitectureEn },
+    architectureAlt: {
+      es: "Un supervisor reparte la revisión entre tres revisores. Los hallazgos graves esperan la aprobación de una persona antes de publicarse.",
+      en: "A supervisor splits the review between three reviewers. Serious findings wait for a person’s approval before being posted.",
+    },
   },
   {
     id: 'fintech-nova',
@@ -203,6 +209,10 @@ export const projects: Project[] = [
       },
     ],
     architecture: { es: novaArchitectureEs, en: novaArchitectureEn },
+    architectureAlt: {
+      es: "Cada cambio pasa por 25 controles, la construcción de imágenes, un entorno de prueba con 13 verificaciones y dos aprobaciones manuales antes de llegar a producción. Si una verificación falla, vuelve la versión anterior.",
+      en: "Each change goes through 25 checks, the image build, a test environment with 13 checks and two manual approvals before production. If a check fails, the previous version comes back.",
+    },
   },
   {
     id: 'mcp-moodle',
@@ -244,6 +254,10 @@ export const projects: Project[] = [
       },
     ],
     architecture: { es: moodleArchitectureEs, en: moodleArchitectureEn },
+    architectureAlt: {
+      es: "El asistente de IA habla con el servidor MCP, y el servidor consulta la API de Moodle con el token de la cuenta.",
+      en: "The AI assistant talks to the MCP server, and the server queries the Moodle API with the account’s token.",
+    },
   },
   {
     id: 'devops',
