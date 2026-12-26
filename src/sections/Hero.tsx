@@ -6,13 +6,11 @@ export function Hero() {
   const { language, t } = useTranslation();
 
   return (
-    <section className="wrap grid gap-x-16 gap-y-8 pt-10 pb-14 md:grid-cols-[1fr_15rem] md:py-20">
-      {/* Archivo's width axis opens the name from condensed to expanded when the page loads. */}
-      <h1 className="hero-name">
-        <span className="block">Fabrizzio</span> <span className="block">Sana</span>
-      </h1>
+    <section className="wrap grid gap-x-14 gap-y-7 py-10 md:grid-cols-[minmax(0,1fr)_17rem] md:py-24">
       <div>
-        <p className="max-w-[34rem] text-[clamp(1.5rem,1.2rem+1.3vw,2.125rem)] leading-tight font-semibold text-balance text-accent">
+        {/* Archivo's width axis opens the name from condensed to expanded when the page loads. */}
+        <h1 className="hero-name">Fabrizzio Sana</h1>
+        <p className="mt-5 text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] leading-tight font-semibold text-balance text-accent">
           {t.hero.role}
         </p>
         <p className="mt-5 max-w-[36rem] text-lg text-soft md:text-xl md:leading-relaxed">{t.hero.text}</p>
@@ -33,14 +31,17 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <img
-        src={photo}
-        alt={t.hero.photoAlt}
-        width={380}
-        height={456}
-        fetchPriority="high"
-        className="order-first h-auto w-32 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:w-full md:self-end"
-      />
+      {/* On desktop the photo takes the height of the text, so both edges line up. */}
+      <div className="relative order-first w-28 md:order-none md:w-auto">
+        <img
+          src={photo}
+          alt={t.hero.photoAlt}
+          width={380}
+          height={456}
+          fetchPriority="high"
+          className="h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-top"
+        />
+      </div>
     </section>
   );
 }

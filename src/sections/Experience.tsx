@@ -1,3 +1,4 @@
+import { Tags } from '../components/Tags';
 import { experience } from '../data/experience';
 import { useTranslation } from '../i18n';
 
@@ -7,23 +8,44 @@ export function Experience() {
   return (
     <section id="experience" className="border-t border-line">
       <div className="wrap py-16 md:py-24">
-      <h2 className="section-title">{t.experience.title}</h2>
-      <ol className="mt-10 space-y-12">
-        {experience.map((entry) => (
-          <li key={entry.id} className="grid gap-x-10 gap-y-2 md:grid-cols-[14rem_1fr]">
-            <p className="text-soft md:pt-0.5">{entry.period[language]}</p>
-            <div className="max-w-[42rem]">
-              <h3 className="text-2xl">{entry.role[language]}</h3>
-              <p className="mt-1 font-medium text-accent">{entry.place[language]}</p>
-              <ul className="mt-3 space-y-2">
-                {entry.highlights.map((item) => (
-                  <li key={item.es}>{item[language]}</li>
-                ))}
-              </ul>
+        <h2 className="section-title">{t.experience.title}</h2>
+        {experience.map((workplace) => (
+          <div
+            key={workplace.id}
+            className="mt-12 grid gap-x-14 gap-y-8 border-t border-line pt-10 lg:grid-cols-[17rem_minmax(0,1fr)]"
+          >
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <h3 className="text-2xl md:text-3xl">{workplace.name[language]}</h3>
+              <p className="mt-2 text-soft">{workplace.detail[language]}</p>
             </div>
-          </li>
+
+            {/* Roles in the same place share a line, so a promotion reads as one path. */}
+            <ol>
+              {workplace.roles.map((role, index) => (
+                <li key={role.id} className="relative pb-14 pl-8 last:pb-0">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-2 left-0 size-3 ${index === 0 ? 'bg-accent' : 'bg-field'}`}
+                  />
+                  {index < workplace.roles.length - 1 && (
+                    <span aria-hidden="true" className="absolute top-7 -bottom-1 left-[5px] w-0.5 bg-line" />
+                  )}
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h4 className="text-xl md:text-2xl">{role.title[language]}</h4>
+                    <p className="text-soft">{role.period[language]}</p>
+                  </div>
+                  <p className="mt-3 text-lg">{role.summary[language]}</p>
+                  <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 marker:text-accent">
+                    {role.highlights.map((item) => (
+                      <li key={item.es}>{item[language]}</li>
+                    ))}
+                  </ul>
+                  <Tags items={role.technologies} />
+                </li>
+              ))}
+            </ol>
+          </div>
         ))}
-      </ol>
       </div>
     </section>
   );

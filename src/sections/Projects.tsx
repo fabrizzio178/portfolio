@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PipelineRun } from '../components/PipelineRun';
 import { ReviewRun } from '../components/ReviewRun';
+import { Tags } from '../components/Tags';
 import { projects } from '../data/projects';
 import type { Project } from '../data/projects';
 import { useTranslation } from '../i18n';
@@ -61,7 +62,7 @@ function Summary({ project }: { project: Project }) {
     <div>
       <h3 className="text-3xl md:text-4xl">{project.title[language]}</h3>
       <p className="mt-4 text-lg">{project.shortDescription[language]}</p>
-      <p className="mt-4 text-base text-soft">{project.technologies.slice(0, 5).join(', ')}</p>
+      <Tags items={project.technologies.slice(0, 5)} />
       <p className="mt-6">
         <Link to={`/project/${project.id}`} className="link">
           {t.projects.open} {project.title[language]}
