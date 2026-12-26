@@ -1,7 +1,7 @@
 // Runs after `vite build`. Link previews (WhatsApp, LinkedIn, Slack) read the
 // meta tags from the raw HTML and never run the app's JavaScript, so every
 // route would share the home page preview. This writes one copy of index.html
-// per project with its own title, description and image.
+// per project with its own title, description and image, plus the sitemap.
 import { createServer } from 'vite';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
@@ -40,6 +40,7 @@ for (const project of projects) {
   const image = `${SITE_URL}/og/${project.id}.jpg`;
 
   let html = replaceTag(template, /<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`);
+  html = replaceTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
   html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'property', 'og:title', title);
   html = setMeta(html, 'property', 'og:description', description);
@@ -57,5 +58,15 @@ for (const project of projects) {
   await mkdir(`${DIST}/project/${project.id}`, { recursive: true });
   await writeFile(`${DIST}/project/${project.id}/index.html`, html);
 }
+
+const urls = ['/', ...projects.map((project) => `/project/${project.id}`)];
+await writeFile(
+  `${DIST}/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n')}
+</urlset>
+`,
+);
 
 console.log(`Generated ${projects.length} project preview pages`);

@@ -1,99 +1,100 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-50: #f4f5f6;
-  --color-ink-100: #e7e9eb;
-  --color-ink-200: #cbd0d4;
-  --color-ink-300: #a4acb3;
-  --color-ink-400: #767f87;
-  --color-ink-500: #545c63;
-  --color-ink-600: #383e43;
-  --color-ink-700: #26292d;
-  --color-ink-800: #1a1c1f;
-  --color-ink-900: #101214;
-  --color-ink-950: #08090a;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-wash: #eef3f0;
+  --color-line: #cbd6cf;
+  --color-field: #7b8d83;
+  --color-soft: #4d5f55;
+  --color-ink: #14231b;
+  --color-green: #17693f;
+  --color-deep: #0e3a24;
+  --color-mist: #bfd8ca;
+  --color-amber: #8f4c00;
+  --color-sand: #fbeed9;
+  --color-red: #a3271c;
 
-  --color-ember-50: #fff1ea;
-  --color-ember-100: #ffdfcc;
-  --color-ember-200: #ffb98f;
-  --color-ember-300: #ff9a5e;
-  --color-ember-400: #ff7a33;
-  --color-ember-500: #f2622a;
-  --color-ember-600: #d14f1e;
-  --color-ember-700: #a83e17;
-  --color-ember-800: #7c2e11;
-  --color-ember-900: #56200b;
-
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "Archivo Variable", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 @layer base {
-  :root {
-    color: var(--color-ink-100);
-    background-color: var(--color-ink-950);
-    font-family: var(--font-sans);
+  html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background-color: var(--color-ink-950);
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    font-stretch: 112%;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
+  button {
+    cursor: pointer;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-ink-950);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-ink-700);
-    border-radius: 999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-600);
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: rgba(242, 98, 42, 0.35);
-    color: var(--color-ink-50);
+    background: var(--color-mist);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@layer utilities {
-  .section-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
+@utility wrap {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 
-  .card {
-    @apply bg-ink-900/60 border border-ink-700/60 rounded-xl;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
   }
+}
 
-  .card-hover {
-    @apply hover:border-ember-700/60 hover:bg-ink-800/70 transition-all duration-300;
-  }
+/* Links inside text and lists: underlined, so color is never the only cue. */
+@utility link {
+  color: var(--color-green);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 
-  .text-gradient {
-    @apply bg-gradient-to-r from-ember-300 via-ember-500 to-ember-700 bg-clip-text text-transparent;
+  &:hover {
+    color: var(--color-deep);
+    text-decoration-thickness: 2px;
   }
+}
 
-  .font-display {
-    font-family: var(--font-display);
-  }
-
-  .font-mono {
-    font-family: var(--font-mono);
-  }
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  padding-inline: 1.125rem;
+  font-size: 1rem;
+  font-weight: 600;
 }

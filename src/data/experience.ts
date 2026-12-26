@@ -1,90 +1,104 @@
-type LocalizedString = {
-  en: string;
-  es: string;
-};
+import type { LocalizedString } from '../i18n';
 
 export type ExperienceEntry = {
   id: string;
-  company: string;
   role: LocalizedString;
+  place: LocalizedString;
   period: LocalizedString;
-  current: boolean;
-  type: 'work' | 'competition';
-  badge?: LocalizedString;
-  description: LocalizedString;
   highlights: LocalizedString[];
-  technologies: string[];
+};
+
+export type EducationEntry = {
+  id: string;
+  title: LocalizedString;
+  period: LocalizedString;
+  detail: LocalizedString;
 };
 
 export const experience: ExperienceEntry[] = [
   {
-    id: 'naranjax',
-    company: 'NaranjaX',
-    role: {
-      en: 'AI Automation Intern',
-      es: 'AI Automation Intern',
-    },
-    period: {
-      en: 'Jun 2026 - Present',
-      es: 'Jun 2026 - Presente',
-    },
-    current: true,
-    type: 'work',
-    description: {
-      en: 'My first professional role, focused on backend automation and applied AI.',
-      es: 'Mi primer trabajo profesional, enfocado en automatización backend e IA aplicada.',
-    },
+    id: 'naranjax-engineer',
+    role: { es: 'Software Engineer', en: 'Software Engineer' },
+    place: { es: 'Naranja X, equipo de AI & Automation', en: 'Naranja X, AI & Automation team' },
+    period: { es: 'Desde diciembre de 2026', en: 'Since December 2026' },
     highlights: [
       {
-        en: 'Build automation systems with Python and NestJS, deployed mainly on AWS with some Azure.',
-        es: 'Construyo sistemas de automatización con Python y NestJS, desplegados principalmente en AWS y en parte en Azure.',
+        es: 'Diseño, desarrollo y llevo a producción agentes de IA que automatizan procesos internos.',
+        en: 'I design, build and ship AI agents that automate internal processes.',
       },
       {
-        en: 'Work hands-on with Deep Agents and LangGraph-based agentic workflows.',
-        es: 'Trabajo con Deep Agents y workflows de agentes basados en LangGraph.',
-      },
-      {
-        en: 'Automated a document-intake pipeline that processes thousands of documents per month. They used to be uploaded by hand and now flow directly through the internal areas.',
-        es: 'Automaticé un pipeline de carga de documentos que procesa miles de documentos por mes. Antes se cargaban a mano y ahora fluyen directamente por las áreas internas.',
-      },
-      {
-        en: 'Built an MCP server that lets an agent assist with the invoice-intake process. Its tools query Azure AI Search; migrating search to that service cut query time roughly 7x.',
-        es: 'Desarrollé un MCP con el que un agente asiste en el proceso de carga de facturas. Sus tools consultan Azure AI Search; al migrar la búsqueda a ese servicio reduje el tiempo de consulta unas 7 veces.',
+        es: 'Desarrollo los servicios backend, las APIs y los servidores MCP que conectan a los agentes con los sistemas de la empresa, en AWS y Azure.',
+        en: 'I build the backend services, APIs and MCP servers that connect those agents to the company’s systems, on AWS and Azure.',
       },
     ],
-    technologies: ['Python', 'NestJS', 'AWS', 'Azure', 'Azure AI Search', 'MCP', 'LangChain', 'LangGraph', 'Deep Agents'],
+  },
+  {
+    id: 'naranjax-intern',
+    role: { es: 'AI Automation Intern', en: 'AI Automation Intern' },
+    place: { es: 'Naranja X', en: 'Naranja X' },
+    period: { es: 'Junio a noviembre de 2026', en: 'June to November 2026' },
+    highlights: [
+      {
+        es: 'Automaticé un pipeline que procesa miles de documentos por mes. Antes se cargaban a mano.',
+        en: 'I automated a pipeline that processes thousands of documents a month. They used to be uploaded by hand.',
+      },
+      {
+        es: 'Desarrollé un servidor MCP con el que un agente asiste en la carga de facturas. Al migrar su búsqueda a Azure AI Search, las consultas pasaron a tardar unas 7 veces menos.',
+        en: 'I built an MCP server that lets an agent assist with invoice intake. Moving its search to Azure AI Search made queries roughly 7 times faster.',
+      },
+      {
+        es: 'Diseñé agentes y subagentes con LangGraph y Deep Agents, y servicios con Python y NestJS.',
+        en: 'I designed agents and subagents with LangGraph and Deep Agents, and services with Python and NestJS.',
+      },
+    ],
   },
   {
     id: 'boardbite-hackathon',
-    company: 'Hackathon UTN-FRC: BoardBite (Córdoba, Argentina)',
-    role: {
-      en: 'Backend Developer & AI Integrations',
-      es: 'Desarrollador Backend & Integraciones IA',
-    },
-    period: {
-      en: 'Apr 2026',
-      es: 'Abr 2026',
-    },
-    current: false,
-    type: 'competition',
-    badge: {
-      en: '2nd Place',
-      es: '2° Puesto',
-    },
-    description: {
-      en: 'Led backend development of a SaaS platform built from scratch in a 6-hour sprint, placing 2nd in the competition.',
-      es: 'Lideré el desarrollo backend de una plataforma SaaS desde cero en un sprint de 6 horas y obtuve el 2.º puesto en la competencia.',
-    },
+    role: { es: 'Hackathon de la UTN, segundo puesto', en: 'UTN Hackathon, second place' },
+    place: { es: 'BoardBite', en: 'BoardBite' },
+    period: { es: 'Abril de 2026', en: 'April 2026' },
     highlights: [
       {
-        en: 'Integrated LLMs with manual response streaming via SSE for a real-time experience.',
-        es: 'Integré LLMs mediante un streaming manual de respuestas con SSE para ofrecer una experiencia en tiempo real.',
-      },
-      {
-        en: 'Deployed the infrastructure on Azure App Service (Node.js/PostgreSQL) and configured Trust Proxy, rate limiting, and guardrails to harden API security and model robustness.',
-        es: 'Desplegué la infraestructura en Azure App Service (Node.js/PostgreSQL) y configuré Trust Proxy, rate limiting y guardrails para reforzar la seguridad de la API y la robustez del modelo de IA.',
+        es: 'En seis horas armamos una plataforma para bares de juegos de mesa. Lideré el backend, integré Gemini con respuestas en streaming y lo desplegué en Azure.',
+        en: 'In six hours we built a platform for board game bars. I led the backend, integrated Gemini with streaming responses and deployed it on Azure.',
       },
     ],
-    technologies: ['Node.js', 'PostgreSQL', 'Azure App Service', 'SSE', 'LLMs', 'Rate Limiting'],
+  },
+];
+
+export const education: EducationEntry[] = [
+  {
+    id: 'ingenieria',
+    title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
+    period: { es: '2023 a 2028 (en curso)', en: '2023 to 2028 (in progress)' },
+    detail: { es: 'UTN, Facultad Regional Córdoba', en: 'Universidad Tecnológica Nacional (UTN), Córdoba' },
+  },
+  {
+    id: 'analista',
+    title: { es: 'Analista Universitario de Sistemas', en: 'University Systems Analyst degree' },
+    period: { es: 'Título obtenido en 2026', en: 'Awarded in 2026' },
+    detail: {
+      es: 'UTN, Facultad Regional Córdoba. Tesis aprobada con 10: Domus, una plataforma de gestión inmobiliaria.',
+      en: 'UTN, Córdoba. Thesis graded 10 out of 10: Domus, a property management platform.',
+    },
+  },
+];
+
+export const stack: { area: LocalizedString; items: string }[] = [
+  {
+    area: { es: 'Agentes', en: 'Agents' },
+    items: 'LangGraph, LangChain, Deep Agents, MCP, LLM evals',
+  },
+  {
+    area: { es: 'Backend', en: 'Backend' },
+    items: 'Python, NestJS, Node.js, TypeScript, Java, Spring Boot, PostgreSQL',
+  },
+  {
+    area: { es: 'Infraestructura', en: 'Infrastructure' },
+    items: 'AWS, Azure, Docker, Terraform, GitHub Actions, GitLab CI, Linux',
+  },
+  {
+    area: { es: 'Frontend', en: 'Frontend' },
+    items: 'React',
   },
 ];

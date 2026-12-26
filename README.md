@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# Portfolio de Fabrizzio Sana
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mi sitio personal: https://portfolio-fabrizzio.vercel.app
 
-Currently, two official plugins are available:
+Está hecho con React, TypeScript, Vite y Tailwind CSS, en español y en inglés.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Correrlo en local
 
-## React Compiler
+Hace falta Node 20.19 o superior.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+El formulario de contacto usa [Web3Forms](https://web3forms.com). Para probarlo, crear un archivo `.env` con la clave:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_FORM_ACCESS_KEY=...
+```
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Proyectos | `src/data/projects.ts` |
+| Experiencia, estudios y tecnologías | `src/data/experience.ts` |
+| Links y CV | `src/data/links.ts` y `public/` |
+| Textos de la interfaz | `src/i18n/locales/` |
+| Colores y tipografía | `src/index.css` |
+
+Para sumar un proyecto, agregarlo en `src/data/projects.ts` y poner su imagen para compartir en `public/og/<id>.jpg` (1200 × 630). El build falla si falta esa imagen.
+
+## Build
+
+```bash
+npm run lint
+npm run build
+```
+
+Después de compilar, `scripts/generate-og-pages.mjs` genera una página HTML por proyecto con su título, descripción e imagen. Hace falta porque WhatsApp y LinkedIn leen el HTML sin ejecutar JavaScript.
+
+Vercel publica cada push a `main`.

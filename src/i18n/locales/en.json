@@ -1,104 +1,89 @@
 {
   "nav": {
-    "home": "Home",
-    "about": "About",
     "experience": "Experience",
-    "stack": "Stack",
     "projects": "Projects",
-    "contact": "Contact"
+    "about": "About",
+    "contact": "Contact",
+    "cv": "Resume",
+    "menu": "Menu",
+    "switchLanguage": "Leer este sitio en español",
+    "skip": "Skip to content"
   },
   "hero": {
-    "greeting": "Hi, I'm",
-    "name": "Fabrizzio",
-    "role": "Software Engineer | Backend & AI Automation",
-    "tagline": "Distributed systems, agentic workflows, real automation.",
-    "description": "I design backend systems and AI-driven automation, from Python/NestJS services on AWS and Azure to agent workflows with LangChain and LangGraph. Comfortable moving between system architecture and automation that ships to production.",
-    "cta": {
-      "projects": "View projects",
-      "contact": "Let's Talk"
-    },
-    "current": "Currently building AI automation at NaranjaX."
+    "title": "I build AI agents and the backend they work with.",
+    "text": "I'm Fabrizzio, a Software Engineer on the AI & Automation team at Naranja X, an Argentine fintech. I work mostly with Python, NestJS and LangGraph, on AWS and Azure.",
+    "projects": "See projects",
+    "cv": "See my resume",
+    "photoAlt": "Fabrizzio Sana on a balcony, with the buildings of Córdoba behind him"
   },
-  "stack": {
-    "eyebrow": "Technical Proficiency",
-    "title": "Engineering Stack",
-    "subtitle": "Backend engineering, AI automation, and the cloud/architecture practices that keep it all running in production.",
-    "primary": "Core Engineering",
-    "ai": "AI & Automation",
-    "infrastructure": "Cloud & Infrastructure",
-    "familiar": "Systems & Architecture"
-  },
-  "about": {
-    "eyebrow": "About me",
-    "title": "From backend to AI agents",
-    "p1": "I'm a backend engineer now focused on AI-driven automation. I currently build agentic workflows and automation pipelines in Python and NestJS. My background is in the Java/Spring ecosystem, which shaped how I think about clean architecture and maintainable systems.",
-    "p2": "I'm a Systems Analyst, currently in my 4th year of engineering and on track to also earn degrees in Artificial Intelligence and Systems Engineering at Universidad Tecnológica Nacional (UTN-FRC). That gave me a solid foundation in software architecture, databases, and development best practices, which I apply to every project, prioritizing clean code and well-structured solutions.",
-    "p3": "Day to day I design APIs and backend services, and I build agents that use real tools: MCP servers, search over internal data and flows with human approval. I care that what I build can be measured and maintained, so I reach for tests, evals and structured outputs before a demo that only works once.",
-    "focus": {
-      "title": "My focus",
-      "items": [
-        "AI agent workflows (LangChain / LangGraph)",
-        "Production-ready MCPs (Model Context Protocol)",
-        "APIs & backend services (Python, NestJS, Java/Spring)",
-        "Microservices & distributed systems architecture",
-        "Cloud & CI/CD (AWS, Azure, GitHub Actions)"
-      ]
+  "demo": {
+    "title": "My agent finds the bug. A person decides whether to publish it.",
+    "text": "PR Review Agent reviews pull requests inside GitHub Actions. When it finds something serious, it pauses and waits. These are the findings from a real review, on a file with bugs planted on purpose. What do you do?",
+    "linkPr": "See the pull request on GitHub",
+    "linkProject": "How it's built",
+    "file": "demo/payments.py",
+    "waiting": "The review is paused",
+    "waitingText": "There are two high-severity findings. The pull request only shows a notice that approval is pending.",
+    "approve": "Approve and publish",
+    "reject": "Don't publish",
+    "approved": "Review published",
+    "approvedText": "The graph resumes where it stopped, without calling the model again, and comments on each line of the file.",
+    "rejected": "Review withheld",
+    "rejectedText": "The pull request only says that someone read the findings and chose not to publish them.",
+    "again": "Back to the pause",
+    "line": "Line",
+    "severity": { "high": "High", "medium": "Medium", "low": "Low" },
+    "findings": {
+      "key": "The API key is written in the source code.",
+      "sql": "The customer name goes straight into the query, which allows SQL injection.",
+      "mutable": "The default list is shared between calls.",
+      "except": "The except swallows every error silently."
     }
   },
   "experience": {
-    "eyebrow": "Career",
     "title": "Experience",
-    "subtitle": "Where I've applied engineering and automation to real, production problems.",
-    "current": "Current",
-    "note": "Before this, my hands-on experience came from university projects and independent builds. You can see them in the Projects section below."
+    "education": "Education"
   },
   "projects": {
-    "eyebrow": "Portfolio",
-    "title": "Selected Work",
-    "subtitle": "AI agents, MCP servers and backend systems, with the code and the decisions behind each one.",
-    "viewProject": "View project",
-    "sourceCode": "Repository",
-    "liveDemo": "Live Demo",
-    "aiBadge": "AI Agents"
+    "title": "Projects",
+    "text": "Personal and university work. Each one covers what the problem was and why I solved it that way."
+  },
+  "about": {
+    "title": "About me",
+    "p1": "I started with Java and Spring at university, building microservices. That left me with the habit of keeping responsibilities separate, and today I apply it to agents: what each one can do, with which data, and when it has to stop.",
+    "p2": "I care about being able to check what I build. I'd rather have an agent with tests, evals and clear limits than a demo that works once.",
+    "p3": "I live in Córdoba, Argentina. I speak Spanish and English.",
+    "stack": "What I work with"
   },
   "projectDetail": {
-    "backToProjects": "Back to overview",
-    "architecture": "System Architecture",
-    "problem": "The Challenge",
-    "solution": "The Solution",
-    "features": "Key Technical Features",
-    "techStack": "Technology Stack",
-    "links": "Links",
-    "viewCode": "View code",
-    "viewDemo": "View demo",
-    "gallery": "Project Gallery",
-    "privateRepo": "Private repository",
-    "notFound": "Project not found.",
-    "goBack": "Back to home"
+    "back": "All projects",
+    "problem": "The problem",
+    "solution": "How it works",
+    "architecture": "Architecture",
+    "gallery": "Screenshots",
+    "tech": "Technologies",
+    "code": "See the code",
+    "privateRepo": "The repository is private.",
+    "enlarge": "Enlarge image",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "nextProject": "Next project"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be mistyped, or the project may have moved.",
+    "home": "Go to the home page"
   },
   "contact": {
-    "eyebrow": "Contact",
-    "title": "Let's talk",
-    "subtitle": "Have a project in mind or want to discuss opportunities? Reach out.",
-    "form": {
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "send": "Send message",
-      "sending": "Sending...",
-      "success": "Message sent! I'll get back to you soon.",
-      "error": "There was an error. Please reach out via LinkedIn."
-    },
-    "direct": {
-      "title": "Connect",
-      "email": "Email",
-      "linkedin": "LinkedIn",
-      "github": "GitHub"
-    },
-    "availability": "Available for job opportunities"
-  },
-  "footer": {
-    "rights": "All rights reserved.",
-    "builtWith": "Built with React and TypeScript"
+    "title": "Contact",
+    "text": "If you want to talk about a project, agents or something you saw here, write to me.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. I'll reply by email.",
+    "error": "It couldn't be sent. Write to me directly at fabrizziosana10@gmail.com."
   }
 }

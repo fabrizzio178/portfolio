@@ -1,46 +1,52 @@
-import { BrowserRouter, Routes, Route, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
-import { LanguageProvider } from './i18n';
-import { Navbar } from './components/Navbar/Navbar';
-import { Hero } from './sections/Hero/Hero';
-import { TechStack } from './sections/TechStack/TechStack';
-import { About } from './sections/About/About';
-import { Experience } from './sections/Experience/Experience';
-import { Projects } from './sections/Projects/Projects';
-import { Contact } from './sections/Contact/Contact';
-import { Footer } from './components/Footer/Footer';
+import { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
-import ProjectDetails from './pages/ProjectDetails';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { useDocumentTitle } from './hooks/useDocumentTitle';
+import { LanguageProvider } from './i18n';
+import { NotFound } from './pages/NotFound';
+import { About } from './sections/About';
+import { AgentDemo } from './sections/AgentDemo';
+import { Contact } from './sections/Contact';
+import { Experience } from './sections/Experience';
+import { Hero } from './sections/Hero';
+import { Projects } from './sections/Projects';
+
+const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
 
 function Layout() {
+  const { pathname, hash, key } = useLocation();
+
+  // React Router keeps the scroll position between pages. Go to the section
+  // in the hash when there is one, and to the top when the page changes.
+  useEffect(() => {
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash, key]);
+
   return (
-    <div className="min-h-screen bg-ink-950 text-ink-100">
+    <>
       <Navbar />
-      <Outlet />
+      <Suspense fallback={<main id="main" className="min-h-screen" />}>
+        <Outlet />
+      </Suspense>
       <Footer />
       <Analytics />
-    </div>
+    </>
   );
 }
 
 function Home() {
-  const { hash } = useLocation();
-  const navigate = useNavigate();
-
-  // A link like /#projects still reaches the section (the Navbar scrolls to
-  // targetId), but the hash is dropped so a reload starts at the top.
-  useEffect(() => {
-    if (!hash) return;
-    navigate('/', { replace: true, state: { targetId: decodeURIComponent(hash.slice(1)) } });
-  }, [hash, navigate]);
+  useDocumentTitle('Fabrizzio Sana | Software Engineer');
 
   return (
-    <main>
+    <main id="main">
       <Hero />
-      <About />
+      <AgentDemo />
       <Experience />
-      <TechStack />
       <Projects />
+      <About />
       <Contact />
     </main>
   );
@@ -54,6 +60,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/project/:id" element={<ProjectDetails />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

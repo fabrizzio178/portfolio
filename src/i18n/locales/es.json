@@ -1,104 +1,89 @@
 {
   "nav": {
-    "home": "Inicio",
-    "about": "Sobre mí",
     "experience": "Experiencia",
-    "stack": "Stack",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "cv": "CV",
+    "menu": "Menú",
+    "switchLanguage": "Read this site in English",
+    "skip": "Ir al contenido"
   },
   "hero": {
-    "greeting": "Hola, soy",
-    "name": "Fabrizzio",
-    "role": "Software Engineer | Backend & Automatización con IA",
-    "tagline": "Sistemas distribuidos, workflows de agentes, automatización real.",
-    "description": "Diseño sistemas backend y automatización con IA, desde servicios en Python/NestJS sobre AWS y Azure hasta workflows de agentes con LangChain y LangGraph. Me muevo cómodo entre arquitectura de sistemas y automatización que llega a producción.",
-    "cta": {
-      "projects": "Ver proyectos",
-      "contact": "Hablemos"
-    },
-    "current": "Actualmente construyo automatización con IA en NaranjaX."
+    "title": "Desarrollo agentes de IA y el backend con el que trabajan.",
+    "text": "Soy Fabrizzio, Software Engineer en el equipo de AI & Automation de Naranja X. Trabajo sobre todo con Python, NestJS y LangGraph, en AWS y Azure.",
+    "projects": "Ver proyectos",
+    "cv": "Ver mi CV",
+    "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás"
   },
-  "stack": {
-    "eyebrow": "Capacidad Técnica",
-    "title": "Stack de Ingeniería",
-    "subtitle": "Ingeniería backend, automatización con IA, y las prácticas de cloud/arquitectura que sostienen todo en producción.",
-    "primary": "Ingeniería Core",
-    "ai": "IA y Automatización",
-    "infrastructure": "Cloud e Infraestructura",
-    "familiar": "Sistemas y Arquitectura"
-  },
-  "about": {
-    "eyebrow": "Sobre mí",
-    "title": "Del backend a los agentes de IA",
-    "p1": "Soy backend developer enfocado hoy en automatización con IA. Actualmente construyo workflows de agentes y pipelines de automatización en Python y NestJS. Mi base viene del ecosistema Java/Spring, que moldeó cómo pienso la arquitectura limpia y los sistemas mantenibles.",
-    "p2": "Soy Analista en Sistemas y curso 4.º año de Ingeniería, próximo a recibirme de Licenciado en Inteligencia Artificial y de Ingeniero en Sistemas en la Universidad Tecnológica Nacional (UTN-FRC). Esa formación me dio una base sólida en arquitectura de software, bases de datos, buenas prácticas de desarrollo y metodologías ágiles, que aplico en cada proyecto priorizando código limpio y soluciones bien estructuradas.",
-    "p3": "En el día a día diseño APIs y servicios backend, y construyo agentes que usan herramientas reales: servidores MCP, búsqueda sobre datos internos y flujos con aprobación humana. Me importa que lo que hago se pueda medir y mantener, por eso prefiero tests, evals y salidas estructuradas antes que una demo que solo funciona una vez.",
-    "focus": {
-      "title": "Mi enfoque",
-      "items": [
-        "Workflows de agentes con IA (LangChain / LangGraph)",
-        "MCPs (Model Context Protocol) productivos",
-        "APIs y servicios backend (Python, NestJS, Java/Spring)",
-        "Arquitectura de microservicios y sistemas distribuidos",
-        "Cloud y CI/CD (AWS, Azure, GitHub Actions)"
-      ]
+  "demo": {
+    "title": "Mi agente encuentra la falla. Publicarla lo decide una persona.",
+    "text": "PR Review Agent revisa pull requests dentro de GitHub Actions. Cuando encuentra algo grave, se pausa y espera. Estos son los hallazgos de una revisión real, sobre un archivo con errores puestos a propósito. ¿Qué hacés?",
+    "linkPr": "Ver el pull request en GitHub",
+    "linkProject": "Cómo está hecho",
+    "file": "demo/payments.py",
+    "waiting": "La revisión está en pausa",
+    "waitingText": "Hay dos hallazgos graves. En el pull request solo se ve un aviso de que falta la aprobación.",
+    "approve": "Aprobar y publicar",
+    "reject": "No publicar",
+    "approved": "Revisión publicada",
+    "approvedText": "El grafo sigue desde donde quedó, sin volver a llamar al modelo, y comenta cada línea del archivo.",
+    "rejected": "Revisión retenida",
+    "rejectedText": "El pull request solo dice que alguien leyó los hallazgos y eligió no publicarlos.",
+    "again": "Volver a la pausa",
+    "line": "Línea",
+    "severity": { "high": "Grave", "medium": "Media", "low": "Leve" },
+    "findings": {
+      "key": "La clave de la API está escrita en el código.",
+      "sql": "El nombre del cliente entra directo en la consulta: permite inyección SQL.",
+      "mutable": "La lista por defecto se comparte entre llamadas.",
+      "except": "El except se traga cualquier error sin avisar."
     }
   },
   "experience": {
-    "eyebrow": "Carrera",
     "title": "Experiencia",
-    "subtitle": "Dónde apliqué ingeniería y automatización a problemas reales, en producción.",
-    "current": "Actual",
-    "note": "Antes de esto, mi experiencia práctica vino de proyectos universitarios y desarrollos propios. Podés verlos en la sección de Proyectos."
+    "education": "Estudios"
   },
   "projects": {
-    "eyebrow": "Portafolio",
-    "title": "Trabajos Seleccionados",
-    "subtitle": "Agentes de IA, servidores MCP y sistemas backend, con el código y las decisiones detrás de cada uno.",
-    "viewProject": "Ver proyecto",
-    "sourceCode": "Repositorio",
-    "liveDemo": "Demo",
-    "aiBadge": "Agentes IA"
+    "title": "Proyectos",
+    "text": "Trabajos personales y de la facultad. En cada uno cuento qué problema había y por qué lo resolví así."
+  },
+  "about": {
+    "title": "Sobre mí",
+    "p1": "Empecé con Java y Spring en la facultad, armando microservicios. De ahí me quedó la costumbre de separar bien las responsabilidades, y hoy la aplico a los agentes: qué puede hacer cada uno, con qué datos y cuándo tiene que frenar.",
+    "p2": "Me importa poder comprobar lo que hago. Prefiero un agente con tests, evaluaciones y límites claros antes que una demo que anda una vez.",
+    "p3": "Vivo en Córdoba, Argentina. Hablo español e inglés.",
+    "stack": "Con qué trabajo"
   },
   "projectDetail": {
-    "backToProjects": "Volver a proyectos",
-    "architecture": "Arquitectura del Sistema",
-    "problem": "El Desafío",
-    "solution": "La Solución",
-    "features": "Características Técnicas",
-    "techStack": "Stack Tecnológico",
-    "links": "Recursos",
-    "viewCode": "Ver código",
-    "viewDemo": "Ver demo",
-    "gallery": "Galería del Proyecto",
-    "privateRepo": "Repositorio privado",
-    "notFound": "Proyecto no encontrado.",
-    "goBack": "Volver al inicio"
+    "back": "Todos los proyectos",
+    "problem": "El problema",
+    "solution": "Cómo está resuelto",
+    "architecture": "Arquitectura",
+    "gallery": "Capturas",
+    "tech": "Tecnologías",
+    "code": "Ver el código",
+    "privateRepo": "El repositorio es privado.",
+    "enlarge": "Ampliar imagen",
+    "close": "Cerrar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "nextProject": "Siguiente proyecto"
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "text": "Puede que el link esté mal escrito o que el proyecto haya cambiado de lugar.",
+    "home": "Ir al inicio"
   },
   "contact": {
-    "eyebrow": "Contacto",
-    "title": "Hablemos",
-    "subtitle": "¿Tenés un proyecto en mente o querés charlar sobre oportunidades? Escribime.",
-    "form": {
-      "name": "Nombre",
-      "email": "Email",
-      "message": "Mensaje",
-      "send": "Enviar mensaje",
-      "sending": "Enviando...",
-      "success": "¡Mensaje enviado! Te responderé pronto.",
-      "error": "Hubo un error. Por favor contactame vía LinkedIn."
-    },
-    "direct": {
-      "title": "Contacto directo",
-      "email": "Email",
-      "linkedin": "LinkedIn",
-      "github": "GitHub"
-    },
-    "availability": "Disponible para oportunidades laborales"
-  },
-  "footer": {
-    "rights": "Todos los derechos reservados.",
-    "builtWith": "Construido con React y TypeScript"
+    "title": "Contacto",
+    "text": "Si querés hablar de un proyecto, de agentes o de algo que viste acá, escribime.",
+    "name": "Nombre",
+    "email": "Email",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "Mensaje enviado. Te respondo por mail.",
+    "error": "No se pudo enviar. Escribime directo a fabrizziosana10@gmail.com."
   }
 }
