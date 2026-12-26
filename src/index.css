@@ -10,8 +10,8 @@
   --color-field: #788495;
   --color-soft: #aab3c0;
   --color-ink: #eceff3;
-  --color-accent: #9dbfe8;
-  --color-accent-strong: #c3d8f3;
+  --color-accent: #8ab6f4;
+  --color-accent-strong: #b9d4fa;
   --color-warn: #e6bd7a;
   --color-mark: #38301f;
   --color-danger: #f0a196;
@@ -37,7 +37,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-weight: 650;
     font-stretch: 112%;
     line-height: 1.12;
@@ -100,4 +101,86 @@
   padding-inline: 1.125rem;
   font-size: 1rem;
   font-weight: 600;
+}
+
+@utility section-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+}
+
+/* The width axis of Archivo is the one recurring gesture: the name opens on
+   load and project names open under the pointer. */
+@layer components {
+  .hero-name {
+    font-size: clamp(2.75rem, 15vw, 5rem);
+    font-stretch: 125%;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  @media (width >= 48rem) {
+    .hero-name {
+      font-size: clamp(4.25rem, 9.4vw, 8.25rem);
+    }
+  }
+
+  .project-name {
+    font-stretch: 100%;
+  }
+
+  .group:hover .project-name,
+  .group:focus-visible .project-name {
+    color: var(--color-accent);
+    font-stretch: 125%;
+  }
+
+  .run-bar {
+    transform-origin: left;
+  }
+
+  .run[data-phase="idle"] .run-bar {
+    transform: scaleX(0);
+  }
+
+  .run[data-phase="idle"] .run-result {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    animation: open-width 900ms cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .project-name {
+    transition:
+      font-stretch 260ms ease-out,
+      color 160ms;
+  }
+
+  .run[data-phase="running"] .run-bar {
+    animation: fill var(--run-time) linear;
+  }
+
+  .run[data-phase="running"] .run-result {
+    animation: show 200ms var(--run-time) both;
+  }
+}
+
+@keyframes open-width {
+  from {
+    font-stretch: 62%;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
 }

@@ -10,11 +10,12 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "title": "I build backends and AI agents.",
-    "text": "I’m Fabrizzio, a Software Engineer on the AI & Automation team at Naranja X. I’m also studying Information Systems Engineering at UTN in Córdoba, Argentina.",
+    "text": "I work on the AI & Automation team at Naranja X and study Information Systems Engineering at UTN in Córdoba, Argentina.",
     "projects": "See projects",
-    "cv": "See my resume",
-    "photoAlt": "Fabrizzio Sana on a balcony, with the buildings of Córdoba behind him"
+    "cv": "Resume",
+    "photoAlt": "Fabrizzio Sana on a balcony, with the buildings of Córdoba behind him",
+    "role": "Software Engineer, backend and AI automation",
+    "contact": "Get in touch"
   },
   "demo": {
     "title": "Try a review",
@@ -44,19 +45,20 @@
     }
   },
   "experience": {
-    "title": "Experience",
-    "education": "Education"
+    "title": "Experience"
   },
   "projects": {
     "title": "Projects",
-    "text": "Personal and university work. Each one covers what the problem was and why I solved it that way."
+    "more": "Other projects",
+    "open": "See"
   },
   "about": {
     "title": "About me",
     "p1": "I started with Java and Spring at university, building microservices. That left me with the habit of keeping responsibilities separate, and today I apply it to agents: what each one can do, with which data, and when it has to stop.",
     "p2": "I care about being able to check what I build. I'd rather have an agent with tests, evals and clear limits than a demo that works once.",
     "p3": "I live in Córdoba, Argentina. I speak Spanish and English.",
-    "stack": "What I work with"
+    "stack": "What I work with",
+    "education": "Education"
   },
   "projectDetail": {
     "back": "All projects",
@@ -88,5 +90,40 @@
     "sending": "Sending…",
     "success": "Message sent. I'll reply by email.",
     "error": "It couldn't be sent. Write to me directly at fabrizziosana10@gmail.com."
+  },
+  "run": {
+    "pullRequest": "Pull request #1",
+    "file": "A change with mistakes planted on purpose",
+    "reviewing": "Reviewing the change",
+    "reviewers": {
+      "lint": {
+        "name": "Static analysis",
+        "result": "1 finding"
+      },
+      "security": {
+        "name": "Security",
+        "result": "4 findings"
+      },
+      "architecture": {
+        "name": "Architecture",
+        "result": "Ran out of quota, and says so"
+      }
+    },
+    "waiting": {
+      "title": "Paused: it needs your approval",
+      "text": "It found an exposed key and an SQL injection. Nothing gets published until someone reads it."
+    },
+    "approved": {
+      "title": "Review published",
+      "text": "Each finding is now a comment on its line in the pull request."
+    },
+    "rejected": {
+      "title": "Review withheld",
+      "text": "The pull request only says that someone read the findings and chose not to publish them."
+    },
+    "approve": "Approve and publish",
+    "reject": "Don’t publish",
+    "again": "Back to the pause",
+    "more": "See the lines it flagged"
   }
 }

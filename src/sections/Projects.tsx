@@ -1,41 +1,40 @@
 import { Link } from 'react-router-dom';
+import { ReviewRun } from '../components/ReviewRun';
 import { projects } from '../data/projects';
+import type { Project } from '../data/projects';
 import { useTranslation } from '../i18n';
-
-// The most recent work gets a large image; the rest is a compact list.
-const LEAD_COUNT = 2;
 
 export function Projects() {
   const { language, t } = useTranslation();
+  const [reviewAgent, fintechNova, ...others] = projects;
 
   return (
     <section id="projects" className="bg-surface">
-      <div className="wrap py-16 md:py-24">
-        <h2 className="text-3xl md:text-[2.625rem]">{t.projects.title}</h2>
-        <p className="mt-4 max-w-[42rem] text-lg text-soft">{t.projects.text}</p>
+      <div className="wrap py-16 md:py-28">
+        <h2 className="section-title">{t.projects.title}</h2>
 
-        <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
-          {projects.slice(0, LEAD_COUNT).map((project) => (
-            <li key={project.id}>
-              <Link to={`/project/${project.id}`} className="group block">
-                <img
-                  src={project.images[0].src}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[16/9] w-full border border-line bg-page object-cover object-left-top"
-                />
-                <h3 className="mt-5 text-2xl underline decoration-transparent underline-offset-4 group-hover:text-accent group-hover:decoration-current">
-                  {project.title[language]}
-                </h3>
-                <p className="mt-2">{project.shortDescription[language]}</p>
-              </Link>
-              <p className="mt-3 text-base text-soft">{project.technologies.slice(0, 5).join(', ')}</p>
-            </li>
-          ))}
-        </ul>
+        <article className="mt-12 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.55fr] lg:items-center">
+          <Summary project={reviewAgent} />
+          <ReviewRun />
+        </article>
 
-        <ul className="mt-16 border-t border-line">
-          {projects.slice(LEAD_COUNT).map((project) => (
+        <article className="mt-20 grid gap-x-14 gap-y-8 md:mt-28 lg:grid-cols-[1.55fr_1fr] lg:items-center">
+          <Link to={`/project/${fintechNova.id}`} tabIndex={-1} aria-hidden="true" className="order-last lg:order-first">
+            <img
+              src={fintechNova.images[0].src}
+              alt=""
+              width={1327}
+              height={730}
+              loading="lazy"
+              className="h-auto w-full"
+            />
+          </Link>
+          <Summary project={fintechNova} />
+        </article>
+
+        <h3 className="mt-20 text-2xl md:mt-28 md:text-3xl">{t.projects.more}</h3>
+        <ul className="mt-6 border-t border-line">
+          {others.map((project) => (
             <li key={project.id} className="border-b border-line">
               <Link
                 to={`/project/${project.id}`}
@@ -45,12 +44,10 @@ export function Projects() {
                   src={project.images[0].src}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/10] w-full max-w-72 border border-line bg-page object-cover object-top"
+                  className="aspect-[16/10] w-full max-w-72 bg-page object-cover object-top"
                 />
                 <div className="max-w-[42rem]">
-                  <h3 className="text-xl underline decoration-transparent underline-offset-4 group-hover:text-accent group-hover:decoration-current">
-                    {project.title[language]}
-                  </h3>
+                  <h4 className="project-name text-xl md:text-2xl">{project.title[language]}</h4>
                   <p className="mt-2">{project.shortDescription[language]}</p>
                   <p className="mt-2 text-base text-soft">{project.technologies.slice(0, 5).join(', ')}</p>
                 </div>
@@ -60,5 +57,22 @@ export function Projects() {
         </ul>
       </div>
     </section>
+  );
+}
+
+function Summary({ project }: { project: Project }) {
+  const { language, t } = useTranslation();
+
+  return (
+    <div>
+      <h3 className="text-3xl md:text-4xl">{project.title[language]}</h3>
+      <p className="mt-4 text-lg">{project.shortDescription[language]}</p>
+      <p className="mt-4 text-base text-soft">{project.technologies.slice(0, 5).join(', ')}</p>
+      <p className="mt-6">
+        <Link to={`/project/${project.id}`} className="link">
+          {t.projects.open} {project.title[language]}
+        </Link>
+      </p>
+    </div>
   );
 }

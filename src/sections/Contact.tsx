@@ -60,7 +60,7 @@ export function Contact() {
     <section id="contact" className="border-t border-line">
       <div className="wrap grid gap-x-16 gap-y-10 py-16 md:grid-cols-2 md:py-24">
         <div>
-          <h2 className="text-3xl md:text-[2.625rem]">{t.contact.title}</h2>
+          <h2 className="section-title">{t.contact.title}</h2>
           <p className="mt-4 max-w-[30rem] text-lg text-soft">{t.contact.text}</p>
           <ul className="mt-6 space-y-3">
             <li>

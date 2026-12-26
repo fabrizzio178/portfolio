@@ -54,7 +54,7 @@ export function Navbar() {
         {t.nav.skip}
       </a>
       <nav className="wrap flex min-h-16 items-center justify-between gap-4">
-        <Link to="/" onClick={() => setIsOpen(false)} className="font-semibold tracking-tight hover:text-accent">
+        <Link to="/" onClick={() => setIsOpen(false)} className="font-semibold tracking-tight whitespace-nowrap hover:text-accent">
           Fabrizzio Sana
         </Link>
 

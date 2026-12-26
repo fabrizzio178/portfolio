@@ -27,6 +27,8 @@ const server = await createServer({
   server: { middlewareMode: true },
   appType: 'custom',
   logLevel: 'error',
+  // Only reads the project data, so there is nothing to pre-bundle.
+  optimizeDeps: { noDiscovery: true, include: [] },
 });
 const { projects } = await server.ssrLoadModule('/src/data/projects.ts');
 await server.close();

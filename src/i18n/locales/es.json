@@ -10,11 +10,12 @@
     "skip": "Ir al contenido"
   },
   "hero": {
-    "title": "Desarrollo backend y agentes de IA.",
-    "text": "Soy Fabrizzio, Software Engineer en el equipo de AI & Automation de Naranja X. También estudio Ingeniería en Sistemas en la UTN de Córdoba.",
+    "text": "Trabajo en el equipo de AI & Automation de Naranja X y estudio Ingeniería en Sistemas en la UTN de Córdoba.",
     "projects": "Ver proyectos",
-    "cv": "Ver mi CV",
-    "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás"
+    "cv": "CV",
+    "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás",
+    "role": "Software Engineer, backend y automatización con IA",
+    "contact": "Hablemos"
   },
   "demo": {
     "title": "Probá una revisión",
@@ -44,19 +45,20 @@
     }
   },
   "experience": {
-    "title": "Experiencia",
-    "education": "Estudios"
+    "title": "Experiencia"
   },
   "projects": {
     "title": "Proyectos",
-    "text": "Trabajos personales y de la facultad. En cada uno cuento qué problema había y por qué lo resolví así."
+    "more": "Otros proyectos",
+    "open": "Ver"
   },
   "about": {
     "title": "Sobre mí",
     "p1": "Empecé con Java y Spring en la facultad, armando microservicios. De ahí me quedó la costumbre de separar bien las responsabilidades, y hoy la aplico a los agentes: qué puede hacer cada uno, con qué datos y cuándo tiene que frenar.",
     "p2": "Me importa poder comprobar lo que hago. Prefiero un agente con tests, evaluaciones y límites claros antes que una demo que anda una vez.",
     "p3": "Vivo en Córdoba, Argentina. Hablo español e inglés.",
-    "stack": "Con qué trabajo"
+    "stack": "Con qué trabajo",
+    "education": "Estudios"
   },
   "projectDetail": {
     "back": "Todos los proyectos",
@@ -88,5 +90,40 @@
     "sending": "Enviando…",
     "success": "Mensaje enviado. Te respondo por mail.",
     "error": "No se pudo enviar. Escribime directo a fabrizziosana10@gmail.com."
+  },
+  "run": {
+    "pullRequest": "Pull request #1",
+    "file": "Un cambio con errores puestos a propósito",
+    "reviewing": "Revisando el cambio",
+    "reviewers": {
+      "lint": {
+        "name": "Análisis estático",
+        "result": "1 hallazgo"
+      },
+      "security": {
+        "name": "Seguridad",
+        "result": "4 hallazgos"
+      },
+      "architecture": {
+        "name": "Arquitectura",
+        "result": "Se quedó sin cuota y lo avisa"
+      }
+    },
+    "waiting": {
+      "title": "En pausa: falta tu aprobación",
+      "text": "Encontró una clave expuesta y una inyección SQL. No publica nada hasta que alguien lo lea."
+    },
+    "approved": {
+      "title": "Revisión publicada",
+      "text": "Cada hallazgo quedó comentado en su línea, dentro del pull request."
+    },
+    "rejected": {
+      "title": "Revisión retenida",
+      "text": "El pull request solo dice que alguien leyó los hallazgos y eligió no publicarlos."
+    },
+    "approve": "Aprobar y publicar",
+    "reject": "No publicar",
+    "again": "Volver a la pausa",
+    "more": "Ver las líneas que marcó"
   }
 }
