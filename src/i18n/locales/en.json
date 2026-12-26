@@ -61,7 +61,7 @@
     "title": "About me",
     "p1": "I started with Java and Spring at university, building microservices. That left me with the habit of keeping responsibilities separate, and today I apply it to agents: what each one can do, with which data, and when it has to stop.",
     "p2": "I care about being able to check what I build. I'd rather have an agent with tests, evals and clear limits than a demo that works once.",
-    "p3": "I played football all through my teens, at a very competitive level. That taught me to be consistent and to live with frustration, which I think is what it takes most to stick with something hard. It also helped me get unstuck at university and keep moving forward.",
+    "p3": "I played football all through my teens, at a very competitive level, and what stayed with me is a tolerance for frustration: keep moving even when things don’t work out. I take on problems that look very hard the same way. I break them into smaller ones, solve one, then the next, and often I reach the answer through sheer persistence.",
     "p4": "I live in Córdoba, Argentina. I speak Spanish and English.",
     "stack": "What I work with"
   },
@@ -95,7 +95,8 @@
     "sending": "Sending…",
     "success": "Message sent. I'll reply by email.",
     "error": "It couldn't be sent. Write to me directly at fabrizziosana10@gmail.com.",
-    "tooManyLinks": "That message has too many links. Keep three at most and try again."
+    "tooManyLinks": "That message has too many links. Keep three at most and try again.",
+    "captcha": "Please tick the box that confirms you’re not a robot."
   },
   "run": {
     "pullRequest": "Pull request #1",
