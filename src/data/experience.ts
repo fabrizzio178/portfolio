@@ -4,9 +4,9 @@ export type Role = {
   id: string;
   title: LocalizedString;
   period: LocalizedString;
-  summary: LocalizedString;
-  highlights: LocalizedString[];
-  technologies: string[];
+  summary?: LocalizedString;
+  highlights?: LocalizedString[];
+  technologies?: string[];
 };
 
 export type Workplace = {
@@ -14,13 +14,6 @@ export type Workplace = {
   name: LocalizedString;
   detail: LocalizedString;
   roles: Role[];
-};
-
-export type EducationEntry = {
-  id: string;
-  title: LocalizedString;
-  period: LocalizedString;
-  detail: LocalizedString;
 };
 
 export const experience: Workplace[] = [
@@ -44,10 +37,6 @@ export const experience: Workplace[] = [
         period: {
           es: 'Desde diciembre de 2026',
           en: 'Since December 2026',
-        },
-        summary: {
-          es: 'Quedé fijo después de la pasantía, a tiempo completo.',
-          en: 'I stayed on full time after the internship.',
         },
         highlights: [
           {
@@ -94,6 +83,27 @@ export const experience: Workplace[] = [
     ],
   },
   {
+    id: 'estudios',
+    name: { es: 'Estudios', en: 'Education' },
+    detail: { es: 'UTN, Facultad Regional Córdoba.', en: 'Universidad Tecnológica Nacional (UTN), Córdoba.' },
+    roles: [
+      {
+        id: 'ingenieria',
+        title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
+        period: { es: '2023 a 2028, en curso', en: '2023 to 2028, in progress' },
+      },
+      {
+        id: 'analista',
+        title: { es: 'Analista Universitario de Sistemas', en: 'University Systems Analyst degree' },
+        period: { es: 'Título de 2026', en: 'Awarded in 2026' },
+        summary: {
+          es: 'Tesis aprobada con 10: Domus, una plataforma de gestión inmobiliaria.',
+          en: 'Thesis graded 10 out of 10: Domus, a property management platform.',
+        },
+      },
+    ],
+  },
+  {
     id: 'boardbite',
     name: {
       es: 'Hackathon de la UTN',
@@ -135,24 +145,6 @@ export const experience: Workplace[] = [
         technologies: ['Node.js', 'PostgreSQL', 'Gemini', 'SSE', 'Azure App Service'],
       },
     ],
-  },
-];
-
-export const education: EducationEntry[] = [
-  {
-    id: 'ingenieria',
-    title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
-    period: { es: '2023 a 2028 (en curso)', en: '2023 to 2028 (in progress)' },
-    detail: { es: 'UTN, Facultad Regional Córdoba', en: 'Universidad Tecnológica Nacional (UTN), Córdoba' },
-  },
-  {
-    id: 'analista',
-    title: { es: 'Analista Universitario de Sistemas', en: 'University Systems Analyst degree' },
-    period: { es: 'Título obtenido en 2026', en: 'Awarded in 2026' },
-    detail: {
-      es: 'UTN, Facultad Regional Córdoba. Tesis aprobada con 10: Domus, una plataforma de gestión inmobiliaria.',
-      en: 'UTN, Córdoba. Thesis graded 10 out of 10: Domus, a property management platform.',
-    },
   },
 ];
 

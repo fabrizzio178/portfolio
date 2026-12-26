@@ -45,7 +45,7 @@
     }
   },
   "experience": {
-    "title": "Experience"
+    "title": "Experience and education"
   },
   "projects": {
     "title": "Projects",
@@ -57,8 +57,7 @@
     "p1": "I started with Java and Spring at university, building microservices. That left me with the habit of keeping responsibilities separate, and today I apply it to agents: what each one can do, with which data, and when it has to stop.",
     "p2": "I care about being able to check what I build. I'd rather have an agent with tests, evals and clear limits than a demo that works once.",
     "p3": "I live in Córdoba, Argentina. I speak Spanish and English.",
-    "stack": "What I work with",
-    "education": "Education"
+    "stack": "What I work with"
   },
   "projectDetail": {
     "back": "All projects",

@@ -1,4 +1,4 @@
-import { education, stack } from '../data/experience';
+import { stack } from '../data/experience';
 import { useTranslation } from '../i18n';
 
 export function About() {
@@ -13,16 +13,6 @@ export function About() {
           <p>{t.about.p2}</p>
           <p>{t.about.p3}</p>
         </div>
-        <h3 className="mt-14 text-2xl">{t.about.education}</h3>
-        <ul className="mt-6 max-w-[38rem] space-y-6">
-          {education.map((entry) => (
-            <li key={entry.id}>
-              <p className="font-semibold">{entry.title[language]}</p>
-              <p className="text-soft">{entry.period[language]}</p>
-              <p className="mt-1">{entry.detail[language]}</p>
-            </li>
-          ))}
-        </ul>
       </div>
       <div>
         <h3 className="text-2xl lg:mt-3">{t.about.stack}</h3>

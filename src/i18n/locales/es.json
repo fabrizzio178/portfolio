@@ -45,7 +45,7 @@
     }
   },
   "experience": {
-    "title": "Experiencia"
+    "title": "Experiencia y estudios"
   },
   "projects": {
     "title": "Proyectos",
@@ -57,8 +57,7 @@
     "p1": "Empecé con Java y Spring en la facultad, armando microservicios. De ahí me quedó la costumbre de separar bien las responsabilidades, y hoy la aplico a los agentes: qué puede hacer cada uno, con qué datos y cuándo tiene que frenar.",
     "p2": "Me importa poder comprobar lo que hago. Prefiero un agente con tests, evaluaciones y límites claros antes que una demo que anda una vez.",
     "p3": "Vivo en Córdoba, Argentina. Hablo español e inglés.",
-    "stack": "Con qué trabajo",
-    "education": "Estudios"
+    "stack": "Con qué trabajo"
   },
   "projectDetail": {
     "back": "Todos los proyectos",

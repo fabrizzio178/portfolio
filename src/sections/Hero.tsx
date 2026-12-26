@@ -6,9 +6,8 @@ export function Hero() {
   const { language, t } = useTranslation();
 
   return (
-    <section className="wrap grid gap-x-14 gap-y-7 py-10 md:grid-cols-[minmax(0,1fr)_17rem] md:py-24">
+    <section className="wrap grid gap-x-14 gap-y-7 py-10 items-center md:grid-cols-[minmax(0,1fr)_16rem] md:py-24">
       <div>
-        {/* Archivo's width axis opens the name from condensed to expanded when the page loads. */}
         <h1 className="hero-name">Fabrizzio Sana</h1>
         <p className="mt-5 text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] leading-tight font-semibold text-balance text-accent">
           {t.hero.role}
@@ -31,17 +30,14 @@ export function Hero() {
           </a>
         </div>
       </div>
-      {/* On desktop the photo takes the height of the text, so both edges line up. */}
-      <div className="relative order-first w-28 md:order-none md:w-auto">
-        <img
-          src={photo}
-          alt={t.hero.photoAlt}
-          width={380}
-          height={456}
-          fetchPriority="high"
-          className="h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-top"
-        />
-      </div>
+      <img
+        src={photo}
+        alt={t.hero.photoAlt}
+        width={380}
+        height={380}
+        fetchPriority="high"
+        className="order-first size-32 rounded-full md:order-none md:size-64"
+      />
     </section>
   );
 }

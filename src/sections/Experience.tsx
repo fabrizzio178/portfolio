@@ -34,13 +34,15 @@ export function Experience() {
                     <h4 className="text-xl md:text-2xl">{role.title[language]}</h4>
                     <p className="text-soft">{role.period[language]}</p>
                   </div>
-                  <p className="mt-3 text-lg">{role.summary[language]}</p>
-                  <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 marker:text-accent">
-                    {role.highlights.map((item) => (
-                      <li key={item.es}>{item[language]}</li>
-                    ))}
-                  </ul>
-                  <Tags items={role.technologies} />
+                  {role.summary && <p className="mt-3 text-lg">{role.summary[language]}</p>}
+                  {role.highlights && (
+                    <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 marker:text-accent">
+                      {role.highlights.map((item) => (
+                        <li key={item.es}>{item[language]}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {role.technologies && <Tags items={role.technologies} />}
                 </li>
               ))}
             </ol>

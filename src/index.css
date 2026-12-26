@@ -16,7 +16,7 @@
   --color-mark: #38301f;
   --color-danger: #f0a196;
 
-  --font-sans: "Archivo Variable", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
@@ -39,10 +39,9 @@
   h2,
   h3,
   h4 {
-    font-weight: 650;
-    font-stretch: 112%;
+    font-weight: 700;
     line-height: 1.12;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -104,37 +103,32 @@
 }
 
 @utility section-title {
-  margin-left: -0.055em;
+  margin-left: -0.045em;
   font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
 }
 
-/* The width axis of Archivo is the one recurring gesture: the name opens on
-   load and project names open under the pointer. */
 @layer components {
   .hero-name {
     /* The capital F and S carry side bearing: pull them onto the text margin. */
-    margin-left: -0.07em;
-    font-size: clamp(2.75rem, 15vw, 5rem);
-    font-stretch: 125%;
-    font-weight: 700;
-    line-height: 0.95;
+    margin-left: -0.055em;
+    font-size: clamp(3rem, 16vw, 5.25rem);
+    font-weight: 750;
+    line-height: 1;
     letter-spacing: -0.035em;
   }
 
   @media (width >= 48rem) {
     .hero-name {
-      font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+      font-size: clamp(3rem, 7vw, 5.75rem);
     }
-  }
-
-  .project-name {
-    font-stretch: 100%;
   }
 
   .group:hover .project-name,
   .group:focus-visible .project-name {
     color: var(--color-accent);
-    font-stretch: 125%;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   html:has(dialog[open]) {
@@ -156,16 +150,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-name {
-    animation: open-width 900ms cubic-bezier(0.2, 0.7, 0.1, 1);
-  }
-
-  .project-name {
-    transition:
-      font-stretch 260ms ease-out,
-      color 160ms;
-  }
-
   .pipeline-line {
     transition: transform 650ms linear;
   }
@@ -176,12 +160,6 @@
 
   .run[data-phase="running"] .run-result {
     animation: show 200ms var(--run-time) both;
-  }
-}
-
-@keyframes open-width {
-  from {
-    font-stretch: 62%;
   }
 }
 
