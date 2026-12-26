@@ -1,0 +1,61 @@
+// Runs after `vite build`. Link previews (WhatsApp, LinkedIn, Slack) read the
+// meta tags from the raw HTML and never run the app's JavaScript, so every
+// route would share the home page preview. This writes one copy of index.html
+// per project with its own title, description and image.
+import { createServer } from 'vite';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+const SITE_URL = 'https://portfolio-fabrizzio.vercel.app';
+const DIST = 'dist';
+
+const escapeAttr = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
+function replaceTag(html, pattern, replacement) {
+  if (!pattern.test(html)) {
+    throw new Error(`Tag not found in index.html: ${pattern}`);
+  }
+  return html.replace(pattern, replacement);
+}
+
+function setMeta(html, attr, name, content) {
+  const pattern = new RegExp(`<meta ${attr}="${name}" content="[^"]*" />`);
+  return replaceTag(html, pattern, `<meta ${attr}="${name}" content="${escapeAttr(content)}" />`);
+}
+
+const server = await createServer({
+  server: { middlewareMode: true },
+  appType: 'custom',
+  logLevel: 'error',
+});
+const { projects } = await server.ssrLoadModule('/src/data/projects.ts');
+await server.close();
+
+const template = await readFile(`${DIST}/index.html`, 'utf8');
+
+for (const project of projects) {
+  const title = `${project.title.es} | Fabrizzio Sana`;
+  const description = project.shortDescription.es;
+  const url = `${SITE_URL}/project/${project.id}`;
+  const image = `${SITE_URL}/og/${project.id}.jpg`;
+
+  let html = replaceTag(template, /<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`);
+  html = setMeta(html, 'name', 'description', description);
+  html = setMeta(html, 'property', 'og:title', title);
+  html = setMeta(html, 'property', 'og:description', description);
+  html = setMeta(html, 'property', 'og:type', 'article');
+  html = setMeta(html, 'property', 'og:image', image);
+  html = setMeta(html, 'property', 'og:url', url);
+  html = setMeta(html, 'name', 'twitter:title', title);
+  html = setMeta(html, 'name', 'twitter:description', description);
+  html = setMeta(html, 'name', 'twitter:image', image);
+
+  await readFile(`${DIST}/og/${project.id}.jpg`).catch(() => {
+    throw new Error(`Missing preview image: public/og/${project.id}.jpg`);
+  });
+
+  await mkdir(`${DIST}/project/${project.id}`, { recursive: true });
+  await writeFile(`${DIST}/project/${project.id}/index.html`, html);
+}
+
+console.log(`Generated ${projects.length} project preview pages`);
