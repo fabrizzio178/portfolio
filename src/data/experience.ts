@@ -150,7 +150,7 @@ export const education: { id: string; title: LocalizedString; period: LocalizedS
   {
     id: 'ingenieria',
     title: { es: 'Ingeniería en Sistemas de Información', en: 'Information Systems Engineering' },
-    period: { es: '2023 a 2028, en curso', en: '2023 to 2028, in progress' },
+    period: { es: 'Desde 2023, en curso', en: 'Since 2023, in progress' },
     detail: { es: 'UTN, Facultad Regional Córdoba.', en: 'Universidad Tecnológica Nacional (UTN), Córdoba.' },
   },
   {
