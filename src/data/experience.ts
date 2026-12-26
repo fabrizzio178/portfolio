@@ -23,12 +23,8 @@ export const experience: ExperienceEntry[] = [
     period: { es: 'Desde diciembre de 2026', en: 'Since December 2026' },
     highlights: [
       {
-        es: 'Diseño, desarrollo y llevo a producción agentes de IA que automatizan procesos internos.',
-        en: 'I design, build and ship AI agents that automate internal processes.',
-      },
-      {
-        es: 'Desarrollo los servicios backend, las APIs y los servidores MCP que conectan a los agentes con los sistemas de la empresa, en AWS y Azure.',
-        en: 'I build the backend services, APIs and MCP servers that connect those agents to the company’s systems, on AWS and Azure.',
+        es: 'Trabajo en agentes de IA que ya están en producción y en el backend que los conecta con los sistemas internos.',
+        en: 'I work on AI agents that are already in production and on the backend that connects them to internal systems.',
       },
     ],
   },
@@ -39,16 +35,8 @@ export const experience: ExperienceEntry[] = [
     period: { es: 'Junio a noviembre de 2026', en: 'June to November 2026' },
     highlights: [
       {
-        es: 'Automaticé un pipeline que procesa miles de documentos por mes. Antes se cargaban a mano.',
-        en: 'I automated a pipeline that processes thousands of documents a month. They used to be uploaded by hand.',
-      },
-      {
-        es: 'Desarrollé un servidor MCP con el que un agente asiste en la carga de facturas. Al migrar su búsqueda a Azure AI Search, las consultas pasaron a tardar unas 7 veces menos.',
-        en: 'I built an MCP server that lets an agent assist with invoice intake. Moving its search to Azure AI Search made queries roughly 7 times faster.',
-      },
-      {
-        es: 'Diseñé agentes y subagentes con LangGraph y Deep Agents, y servicios con Python y NestJS.',
-        en: 'I designed agents and subagents with LangGraph and Deep Agents, and services with Python and NestJS.',
+        es: 'Entré como pasante, en mi primer trabajo en sistemas. Automaticé la carga de documentos que antes se hacía a mano y armé herramientas para que los agentes consulten datos internos.',
+        en: 'I joined as an intern, in my first software job. I automated document intake that used to be done by hand and built tools that let agents look up internal data.',
       },
     ],
   },
@@ -59,8 +47,8 @@ export const experience: ExperienceEntry[] = [
     period: { es: 'Abril de 2026', en: 'April 2026' },
     highlights: [
       {
-        es: 'En seis horas armamos una plataforma para bares de juegos de mesa. Lideré el backend, integré Gemini con respuestas en streaming y lo desplegué en Azure.',
-        en: 'In six hours we built a platform for board game bars. I led the backend, integrated Gemini with streaming responses and deployed it on Azure.',
+        es: 'En seis horas armamos una plataforma para bares de juegos de mesa. Yo lideré el backend.',
+        en: 'In six hours we built a platform for board game bars. I led the backend.',
       },
     ],
   },

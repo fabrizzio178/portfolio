@@ -2,18 +2,19 @@
 
 @theme {
   --color-*: initial;
-  --color-white: #ffffff;
-  --color-wash: #eef3f0;
-  --color-line: #cbd6cf;
-  --color-field: #7b8d83;
-  --color-soft: #4d5f55;
-  --color-ink: #14231b;
-  --color-green: #17693f;
-  --color-deep: #0e3a24;
-  --color-mist: #bfd8ca;
-  --color-amber: #8f4c00;
-  --color-sand: #fbeed9;
-  --color-red: #a3271c;
+  /* Graphite with a slight blue tint. One accent, desaturated for a dark background. */
+  --color-page: #15181d;
+  --color-surface: #1c2027;
+  --color-raised: #252a33;
+  --color-line: #343b46;
+  --color-field: #788495;
+  --color-soft: #aab3c0;
+  --color-ink: #eceff3;
+  --color-accent: #9dbfe8;
+  --color-accent-strong: #c3d8f3;
+  --color-warn: #e6bd7a;
+  --color-mark: #38301f;
+  --color-danger: #f0a196;
 
   --font-sans: "Archivo Variable", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -21,12 +22,13 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
 
   body {
-    background: var(--color-white);
+    background: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
@@ -48,12 +50,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-green);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-mist);
+    background: var(--color-accent);
+    color: var(--color-page);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -76,14 +79,14 @@
 
 /* Links inside text and lists: underlined, so color is never the only cue. */
 @utility link {
-  color: var(--color-green);
+  color: var(--color-accent);
   font-weight: 550;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 
   &:hover {
-    color: var(--color-deep);
+    color: var(--color-accent-strong);
     text-decoration-thickness: 2px;
   }
 }

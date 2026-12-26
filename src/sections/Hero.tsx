@@ -11,14 +11,14 @@ export function Hero() {
         <h1 className="text-[clamp(2.25rem,1.4rem+3.6vw,4rem)]">{t.hero.title}</h1>
         <p className="mt-6 max-w-[36rem] text-xl leading-relaxed text-soft">{t.hero.text}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#projects" className="btn bg-green text-white hover:bg-deep">
+          <a href="#projects" className="btn bg-accent text-page hover:bg-accent-strong">
             {t.hero.projects}
           </a>
           <a
             href={CV_URL[language]}
             target="_blank"
             rel="noreferrer"
-            className="btn border border-field hover:border-ink hover:bg-wash"
+            className="btn border border-field hover:border-ink hover:bg-raised"
           >
             {t.hero.cv}
           </a>

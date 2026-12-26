@@ -8,6 +8,8 @@ import novaChecks from '../assets/fintech-nova/pipeline-controles.webp';
 import novaDeploy from '../assets/fintech-nova/pipeline-despliegue.webp';
 import novaIncident from '../assets/fintech-nova/incidente.webp';
 import novaPanel from '../assets/fintech-nova/panel.webp';
+import novaArchitectureEs from '../assets/fintech-nova/architecture-es.svg';
+import novaArchitectureEn from '../assets/fintech-nova/architecture-en.svg';
 import adminPanel from '../assets/picadito/admin-panel.webp';
 import mp from '../assets/picadito/mercadopago.webp';
 import reservaPicadito from '../assets/picadito/reserva.webp';
@@ -16,8 +18,6 @@ import agentInline from '../assets/pr-agent/01-inline-comment.webp';
 import agentPending from '../assets/pr-agent/02-pending-comment.webp';
 import agentPausedRun from '../assets/pr-agent/03-paused-run.webp';
 import agentApprove from '../assets/pr-agent/04-approve-dialog.webp';
-import agentSummary from '../assets/pr-agent/05-review-summary.webp';
-import agentInlineRuff from '../assets/pr-agent/06-inline-ruff-and-llm.webp';
 import agentArchitectureEs from '../assets/pr-agent/architecture-es.svg';
 import agentArchitectureEn from '../assets/pr-agent/architecture-en.svg';
 import moodleChat from '../assets/mcp-moodle/chat.webp';
@@ -27,6 +27,8 @@ import moodleArchitectureEn from '../assets/mcp-moodle/architecture-en.svg';
 export type Shot = {
   src: string;
   caption: LocalizedString;
+  // Takes the full width of the gallery.
+  wide?: boolean;
 };
 
 export type Project = {
@@ -123,20 +125,6 @@ export const projects: Project[] = [
           en: 'Approval happens in the GitHub interface.',
         },
       },
-      {
-        src: agentSummary,
-        caption: {
-          es: 'La revisión completa que lee quien aprueba. En esta corrida un agente se quedó sin cuota, y el informe lo dice.',
-          en: 'The full review the approver reads. In this run one agent ran out of quota, and the report says so.',
-        },
-      },
-      {
-        src: agentInlineRuff,
-        caption: {
-          es: 'Los hallazgos de ruff y del agente de seguridad, cada uno con su origen.',
-          en: 'Findings from ruff and the security agent, each with its source.',
-        },
-      },
     ],
     architecture: { es: agentArchitectureEs, en: agentArchitectureEn },
   },
@@ -147,8 +135,8 @@ export const projects: Project[] = [
       en: 'FinTech Nova',
     },
     shortDescription: {
-      es: 'El pipeline de GitLab de una fintech ficticia con cinco APIs. Si un despliegue falla, vuelve atrás sin que nadie intervenga, y dos agentes de IA revisan cambios e investigan fallas.',
-      en: 'The GitLab pipeline of a fictional fintech with five APIs. If a deploy fails it rolls back with no one stepping in, and two AI agents review changes and investigate failures.',
+      es: 'El pipeline de GitLab de una fintech ficticia con cinco APIs. Revisa cada cambio, lo despliega en AWS y, si algo falla, vuelve a la versión anterior.',
+      en: 'The GitLab pipeline of a fictional fintech with five APIs. It checks every change, deploys it to AWS and goes back to the previous version if something fails.',
     },
     problem: {
       es: 'FinTech Nova fue el trabajo final de DevOps en la UTN, y lo hicimos entre cuatro. Son cinco APIs, cada una en un lenguaje distinto (Python, Node, Java, Go y .NET), con un frontend en React y una base MariaDB.\n\nEn la primera entrega, desplegar dependía de correr un script desde la computadora de uno de nosotros. Las vulnerabilidades se revisaban a mano y no había una forma automática de volver a la versión anterior.',
@@ -184,17 +172,10 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: novaDeploy,
+        src: novaPanel,
         caption: {
-          es: 'Del registro de imágenes a producción. Los jobs de rollback y el agente de incidentes solo corren si algo falla.',
-          en: 'From the image registry to production. The rollback jobs and the incident agent only run if something fails.',
-        },
-      },
-      {
-        src: novaChecks,
-        caption: {
-          es: 'Los controles de calidad, seguridad y tests, antes de construir las imágenes.',
-          en: 'The quality, security and test checks, before building the images.',
+          es: 'El panel de la aplicación, con datos de prueba de las cinco APIs.',
+          en: 'The application dashboard, with test data from the five APIs.',
         },
       },
       {
@@ -205,13 +186,23 @@ export const projects: Project[] = [
         },
       },
       {
-        src: novaPanel,
+        src: novaChecks,
+        wide: true,
         caption: {
-          es: 'El panel de la aplicación, con datos de prueba de las cinco APIs.',
-          en: 'The application dashboard, with test data from the five APIs.',
+          es: 'Los controles de calidad, seguridad y tests, antes de construir las imágenes.',
+          en: 'The quality, security and test checks, before building the images.',
+        },
+      },
+      {
+        src: novaDeploy,
+        wide: true,
+        caption: {
+          es: 'Del registro de imágenes a producción. Los jobs de rollback y el agente de incidentes solo corren si algo falla.',
+          en: 'From the image registry to production. The rollback jobs and the incident agent only run if something fails.',
         },
       },
     ],
+    architecture: { es: novaArchitectureEs, en: novaArchitectureEn },
   },
   {
     id: 'mcp-moodle',

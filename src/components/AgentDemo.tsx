@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 
 type Decision = 'waiting' | 'approved' | 'rejected';
@@ -40,9 +39,9 @@ const FINDINGS: { line: number; severity: Severity; text: 'key' | 'sql' | 'mutab
 ];
 
 const severityStyle: Record<Severity, string> = {
-  high: 'bg-red text-white',
-  medium: 'bg-amber text-white',
-  low: 'bg-soft text-white',
+  high: 'bg-danger text-page',
+  medium: 'bg-warn text-page',
+  low: 'bg-soft text-page',
 };
 
 export function AgentDemo() {
@@ -51,13 +50,12 @@ export function AgentDemo() {
   const published = decision === 'approved';
 
   return (
-    <section className="bg-deep text-white [&_:focus-visible]:outline-white">
-      <div className="wrap py-16 md:py-24">
-        <h2 className="max-w-[50rem] text-3xl md:text-[2.625rem]">{t.demo.title}</h2>
-        <p className="mt-5 max-w-[42rem] text-lg text-mist">{t.demo.text}</p>
+    <section>
+        <h2 className="text-2xl md:text-3xl">{t.demo.title}</h2>
+        <p className="mt-5 max-w-[42rem] text-lg">{t.demo.text}</p>
 
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
-          <figure className="order-last min-w-0 bg-white text-ink lg:order-first">
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
+          <figure className="order-last min-w-0 border border-line bg-surface lg:order-first">
             <figcaption className="border-b border-line px-4 py-2.5 font-mono text-sm">{t.demo.file}</figcaption>
             <ol className="overflow-x-auto py-3 font-mono text-xs leading-6" tabIndex={0} aria-label={t.demo.file}>
               {CODE.map((code, index) => {
@@ -65,12 +63,12 @@ export function AgentDemo() {
                 const finding = published ? FINDINGS.find((item) => item.line === line) : undefined;
                 return (
                   <li key={line}>
-                    <div className={`flex w-max min-w-full pr-4 ${finding ? 'bg-sand' : ''}`}>
+                    <div className={`flex w-max min-w-full pr-4 ${finding ? 'bg-mark' : ''}`}>
                       <span className="w-11 shrink-0 select-none pr-3 text-right text-soft">{line}</span>
                       <code className="whitespace-pre">{code || ' '}</code>
                     </div>
                     {finding && (
-                      <p className="sticky left-0 max-w-[min(38rem,calc(100vw-2.5rem))] bg-white px-4 py-3 pl-12 font-sans text-base leading-snug">
+                      <p className="sticky left-0 max-w-[min(38rem,calc(100vw-2.5rem))] bg-raised px-4 py-3 pl-12 font-sans text-base leading-snug">
                         <Tag severity={finding.severity} /> {t.demo.findings[finding.text]}
                       </p>
                     )}
@@ -80,9 +78,9 @@ export function AgentDemo() {
             </ol>
           </figure>
 
-          <div className="bg-white p-5 text-ink [&_:focus-visible]:outline-green">
+          <div className="border border-line bg-surface p-5">
             <div aria-live="polite">
-              <h3 className={`text-xl ${decision === 'waiting' ? 'text-amber' : decision === 'approved' ? 'text-green' : ''}`}>
+              <h3 className={`text-xl ${decision === 'waiting' ? 'text-warn' : decision === 'approved' ? 'text-accent' : ''}`}>
                 {t.demo[decision]}
               </h3>
               <p className="mt-2 text-soft">{t.demo[`${decision}Text`]}</p>
@@ -101,10 +99,10 @@ export function AgentDemo() {
                   ))}
                 </ul>
                 <div className="mt-5 grid gap-2">
-                  <button type="button" onClick={() => setDecision('approved')} className="btn bg-green text-white hover:bg-deep">
+                  <button type="button" onClick={() => setDecision('approved')} className="btn bg-accent text-page hover:bg-accent-strong">
                     {t.demo.approve}
                   </button>
-                  <button type="button" onClick={() => setDecision('rejected')} className="btn border border-field hover:border-ink hover:bg-wash">
+                  <button type="button" onClick={() => setDecision('rejected')} className="btn border border-field hover:border-ink hover:bg-raised">
                     {t.demo.reject}
                   </button>
                 </div>
@@ -114,7 +112,7 @@ export function AgentDemo() {
                 type="button"
                 autoFocus
                 onClick={() => setDecision('waiting')}
-                className="btn mt-5 border border-field hover:border-ink hover:bg-wash"
+                className="btn mt-5 border border-field hover:border-ink hover:bg-raised"
               >
                 {t.demo.again}
               </button>
@@ -122,11 +120,11 @@ export function AgentDemo() {
           </div>
         </div>
 
-        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
-          <Link to="/project/pr-review-agent">{t.demo.linkProject}</Link>
-          <a href={PR_URL}>{t.demo.linkPr}</a>
+        <p className="mt-6">
+          <a href={PR_URL} className="link">
+            {t.demo.linkPr}
+          </a>
         </p>
-      </div>
     </section>
   );
 }

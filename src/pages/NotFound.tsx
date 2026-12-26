@@ -10,7 +10,7 @@ export function NotFound() {
     <main id="main" className="wrap min-h-[60vh] py-20">
       <h1 className="text-4xl">{t.notFound.title}</h1>
       <p className="mt-4 text-lg text-soft">{t.notFound.text}</p>
-      <Link to="/" className="btn mt-8 bg-green text-white hover:bg-deep">
+      <Link to="/" className="btn mt-8 bg-accent text-page hover:bg-accent-strong">
         {t.notFound.home}
       </Link>
     </main>

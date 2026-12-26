@@ -7,7 +7,6 @@ import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { LanguageProvider } from './i18n';
 import { NotFound } from './pages/NotFound';
 import { About } from './sections/About';
-import { AgentDemo } from './sections/AgentDemo';
 import { Contact } from './sections/Contact';
 import { Experience } from './sections/Experience';
 import { Hero } from './sections/Hero';
@@ -43,7 +42,6 @@ function Home() {
   return (
     <main id="main">
       <Hero />
-      <AgentDemo />
       <Experience />
       <Projects />
       <About />

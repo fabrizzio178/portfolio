@@ -10,17 +10,16 @@
     "skip": "Ir al contenido"
   },
   "hero": {
-    "title": "Desarrollo agentes de IA y el backend con el que trabajan.",
-    "text": "Soy Fabrizzio, Software Engineer en el equipo de AI & Automation de Naranja X. Trabajo sobre todo con Python, NestJS y LangGraph, en AWS y Azure.",
+    "title": "Desarrollo backend y agentes de IA.",
+    "text": "Soy Fabrizzio, Software Engineer en el equipo de AI & Automation de Naranja X. También estudio Ingeniería en Sistemas en la UTN de Córdoba.",
     "projects": "Ver proyectos",
     "cv": "Ver mi CV",
     "photoAlt": "Fabrizzio Sana en un balcón, con los edificios de Córdoba detrás"
   },
   "demo": {
-    "title": "Mi agente encuentra la falla. Publicarla lo decide una persona.",
-    "text": "PR Review Agent revisa pull requests dentro de GitHub Actions. Cuando encuentra algo grave, se pausa y espera. Estos son los hallazgos de una revisión real, sobre un archivo con errores puestos a propósito. ¿Qué hacés?",
+    "title": "Probá una revisión",
+    "text": "Estos son los hallazgos de una revisión real, sobre un archivo con errores puestos a propósito. Hay dos graves, así que el agente está esperando que alguien decida. ¿Qué hacés?",
     "linkPr": "Ver el pull request en GitHub",
-    "linkProject": "Cómo está hecho",
     "file": "demo/payments.py",
     "waiting": "La revisión está en pausa",
     "waitingText": "Hay dos hallazgos graves. En el pull request solo se ve un aviso de que falta la aprobación.",
@@ -32,7 +31,11 @@
     "rejectedText": "El pull request solo dice que alguien leyó los hallazgos y eligió no publicarlos.",
     "again": "Volver a la pausa",
     "line": "Línea",
-    "severity": { "high": "Grave", "medium": "Media", "low": "Leve" },
+    "severity": {
+      "high": "Grave",
+      "medium": "Media",
+      "low": "Leve"
+    },
     "findings": {
       "key": "La clave de la API está escrita en el código.",
       "sql": "El nombre del cliente entra directo en la consulta: permite inyección SQL.",

@@ -9,7 +9,7 @@ export function Projects() {
   const { language, t } = useTranslation();
 
   return (
-    <section id="projects" className="bg-wash">
+    <section id="projects" className="bg-surface">
       <div className="wrap py-16 md:py-24">
         <h2 className="text-3xl md:text-[2.625rem]">{t.projects.title}</h2>
         <p className="mt-4 max-w-[42rem] text-lg text-soft">{t.projects.text}</p>
@@ -22,9 +22,9 @@ export function Projects() {
                   src={project.images[0].src}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/9] w-full border border-line bg-white object-cover object-left-top"
+                  className="aspect-[16/9] w-full border border-line bg-page object-cover object-left-top"
                 />
-                <h3 className="mt-5 text-2xl underline decoration-transparent underline-offset-4 group-hover:text-green group-hover:decoration-current">
+                <h3 className="mt-5 text-2xl underline decoration-transparent underline-offset-4 group-hover:text-accent group-hover:decoration-current">
                   {project.title[language]}
                 </h3>
                 <p className="mt-2">{project.shortDescription[language]}</p>
@@ -45,10 +45,10 @@ export function Projects() {
                   src={project.images[0].src}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/10] w-full max-w-72 border border-line bg-white object-cover object-top"
+                  className="aspect-[16/10] w-full max-w-72 border border-line bg-page object-cover object-top"
                 />
                 <div className="max-w-[42rem]">
-                  <h3 className="text-xl underline decoration-transparent underline-offset-4 group-hover:text-green group-hover:decoration-current">
+                  <h3 className="text-xl underline decoration-transparent underline-offset-4 group-hover:text-accent group-hover:decoration-current">
                     {project.title[language]}
                   </h3>
                   <p className="mt-2">{project.shortDescription[language]}</p>

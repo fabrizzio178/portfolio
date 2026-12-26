@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { AgentDemo } from '../components/AgentDemo';
 import { Gallery } from '../components/Gallery';
 import { projects } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -35,7 +36,7 @@ export default function ProjectDetails() {
   return (
     <main id="main">
       <article>
-        <header className="bg-wash">
+        <header className="bg-surface">
           <div className="wrap py-10 md:py-16">
             <Link to="/#projects" className="link">
               {t.projectDetail.back}
@@ -47,7 +48,7 @@ export default function ProjectDetails() {
                 <li key={link.url}>
                   <a
                     href={link.url}
-                    className={`btn ${position === 0 ? 'bg-green text-white hover:bg-deep' : 'border border-field bg-white hover:border-ink'}`}
+                    className={`btn ${position === 0 ? 'bg-accent text-page hover:bg-accent-strong' : 'border border-field bg-page hover:border-ink'}`}
                   >
                     {link.label[language]}
                   </a>
@@ -93,10 +94,12 @@ export default function ProjectDetails() {
             </aside>
           </div>
 
+          {project.id === 'pr-review-agent' && <AgentDemo />}
+
           {project.architecture && (
             <section>
               <h2 className="text-2xl md:text-3xl">{t.projectDetail.architecture}</h2>
-              <div className="mt-6 overflow-x-auto bg-wash" tabIndex={0}>
+              <div className="mt-6 overflow-x-auto bg-surface" tabIndex={0}>
                 <img
                   src={project.architecture[language]}
                   alt={`${t.projectDetail.architecture}: ${project.title[language]}`}

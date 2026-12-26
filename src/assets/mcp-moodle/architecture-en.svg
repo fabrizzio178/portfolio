@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#4d5f55"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="#aab3c0"/>
     </marker>
     <marker id="arrow-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#a85a00"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="#e6bd7a"/>
     </marker>
   </defs>
 
-  <rect width="1100" height="520" rx="0" fill="#eef3f0"/>
+  <rect width="1100" height="520" rx="0" fill="#1c2027"/>
 
-  <g fill="none" stroke="#4d5f55" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)">
+  <g fill="none" stroke="#aab3c0" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)">
     <path d="M262 150 H348"/>
     <path d="M752 150 H838"/>
   </g>
-  <g font-size="12" fill="#4d5f55" text-anchor="middle">
+  <g font-size="12" fill="#aab3c0" text-anchor="middle">
     <text x="305" y="140">MCP, stdio</text>
     <text x="795" y="140">HTTPS, token</text>
   </g>
 
-  <g stroke="#a9b9b0" stroke-width="1.5" fill="#ffffff">
+  <g stroke="#5a6575" stroke-width="1.5" fill="#252a33">
     <rect x="40" y="105" width="220" height="90" rx="4"/>
     <rect x="840" y="105" width="220" height="90" rx="4"/>
-    <rect x="375" y="130" width="160" height="44" rx="4" fill="#eef3f0"/>
-    <rect x="565" y="130" width="160" height="44" rx="4" fill="#eef3f0"/>
+    <rect x="375" y="130" width="160" height="44" rx="4" fill="#1c2027"/>
+    <rect x="565" y="130" width="160" height="44" rx="4" fill="#1c2027"/>
   </g>
-  <rect x="350" y="70" width="400" height="130" rx="4" fill="none" stroke="#a85a00" stroke-width="1.5"/>
+  <rect x="350" y="70" width="400" height="130" rx="4" fill="none" stroke="#e6bd7a" stroke-width="1.5"/>
 
-  <g font-size="14" fill="#14231b" text-anchor="middle">
+  <g font-size="14" fill="#eceff3" text-anchor="middle">
     <text x="150" y="146">MCP client</text>
     <text x="950" y="146">Moodle REST API</text>
     <text x="455" y="157" font-size="14">tools/</text>
     <text x="645" y="157" font-size="14">api/ MoodleClient</text>
   </g>
-  <text x="550" y="100" font-size="14" fill="#8f4c00" text-anchor="middle">mcp-moodle, FastMCP</text>
-  <g font-size="12" fill="#4d5f55" text-anchor="middle">
+  <text x="550" y="100" font-size="14" fill="#e6bd7a" text-anchor="middle">mcp-moodle, FastMCP</text>
+  <g font-size="12" fill="#aab3c0" text-anchor="middle">
     <text x="150" y="168">Claude Desktop, Claude Code</text>
     <text x="950" y="168">university virtual classroom</text>
     <text x="455" y="190">13 tools, one per area</text>
     <text x="645" y="190">the only layer that speaks HTTP</text>
   </g>
 
-  <text x="40" y="262" font-size="12" fill="#33443b">What the assistant can ask for</text>
-  <g stroke="#a9b9b0" stroke-width="1" fill="#ffffff">
+  <text x="40" y="262" font-size="12" fill="#d3d9e1">What the assistant can ask for</text>
+  <g stroke="#5a6575" stroke-width="1" fill="#252a33">
     <rect x="40" y="280" width="240" height="34" rx="4"/>
     <rect x="300" y="280" width="240" height="34" rx="4"/>
     <rect x="560" y="280" width="240" height="34" rx="4"/>
@@ -52,7 +52,7 @@
     <rect x="560" y="328" width="240" height="34" rx="4"/>
     <rect x="820" y="328" width="240" height="34" rx="4"/>
   </g>
-  <g font-size="12" fill="#14231b" text-anchor="middle">
+  <g font-size="12" fill="#eceff3" text-anchor="middle">
     <text x="160" y="302">pending assignments</text>
     <text x="420" y="302">upcoming deadlines</text>
     <text x="680" y="302">grades and feedback</text>
@@ -64,11 +64,11 @@
   </g>
 
   <g font-size="12">
-    <rect x="40" y="412" width="10" height="10" rx="2" fill="#4d5f55"/>
-    <text x="60" y="422" fill="#33443b">Read-only by design: no automatic assignment submission, for academic integrity.</text>
-    <rect x="40" y="438" width="10" height="10" rx="2" fill="#a85a00"/>
-    <text x="60" y="448" fill="#33443b">A single write tool (choosing a group or exam slot), used only when the user asks explicitly.</text>
-    <rect x="40" y="464" width="10" height="10" rx="2" fill="#4d5f55"/>
-    <text x="60" y="474" fill="#33443b">The server ships no model: the client's model decides which tool to call.</text>
+    <rect x="40" y="412" width="10" height="10" rx="2" fill="#aab3c0"/>
+    <text x="60" y="422" fill="#d3d9e1">Read-only by design: no automatic assignment submission, for academic integrity.</text>
+    <rect x="40" y="438" width="10" height="10" rx="2" fill="#e6bd7a"/>
+    <text x="60" y="448" fill="#d3d9e1">A single write tool (choosing a group or exam slot), used only when the user asks explicitly.</text>
+    <rect x="40" y="464" width="10" height="10" rx="2" fill="#aab3c0"/>
+    <text x="60" y="474" fill="#d3d9e1">The server ships no model: the client's model decides which tool to call.</text>
   </g>
 </svg>

@@ -10,17 +10,16 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "title": "I build AI agents and the backend they work with.",
-    "text": "I'm Fabrizzio, a Software Engineer on the AI & Automation team at Naranja X, an Argentine fintech. I work mostly with Python, NestJS and LangGraph, on AWS and Azure.",
+    "title": "I build backends and AI agents.",
+    "text": "I’m Fabrizzio, a Software Engineer on the AI & Automation team at Naranja X. I’m also studying Information Systems Engineering at UTN in Córdoba, Argentina.",
     "projects": "See projects",
     "cv": "See my resume",
     "photoAlt": "Fabrizzio Sana on a balcony, with the buildings of Córdoba behind him"
   },
   "demo": {
-    "title": "My agent finds the bug. A person decides whether to publish it.",
-    "text": "PR Review Agent reviews pull requests inside GitHub Actions. When it finds something serious, it pauses and waits. These are the findings from a real review, on a file with bugs planted on purpose. What do you do?",
+    "title": "Try a review",
+    "text": "These are the findings of a real review, on a file with mistakes planted on purpose. Two are serious, so the agent is waiting for someone to decide. What do you do?",
     "linkPr": "See the pull request on GitHub",
-    "linkProject": "How it's built",
     "file": "demo/payments.py",
     "waiting": "The review is paused",
     "waitingText": "There are two high-severity findings. The pull request only shows a notice that approval is pending.",
@@ -32,7 +31,11 @@
     "rejectedText": "The pull request only says that someone read the findings and chose not to publish them.",
     "again": "Back to the pause",
     "line": "Line",
-    "severity": { "high": "High", "medium": "Medium", "low": "Low" },
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
     "findings": {
       "key": "The API key is written in the source code.",
       "sql": "The customer name goes straight into the query, which allows SQL injection.",

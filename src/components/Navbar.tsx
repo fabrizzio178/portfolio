@@ -25,9 +25,8 @@ export function Navbar() {
         <li key={id}>
           <Link
             to={{ pathname: '/', hash: id }}
-           
             onClick={() => setIsOpen(false)}
-            className="flex min-h-11 items-center px-3 hover:text-green hover:underline underline-offset-4"
+            className="flex min-h-11 items-center px-3 hover:text-accent hover:underline underline-offset-4"
           >
             {t.nav[id]}
           </Link>
@@ -38,7 +37,7 @@ export function Navbar() {
           href={CV_URL[language]}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-11 items-center px-3 hover:text-green hover:underline underline-offset-4"
+          className="flex min-h-11 items-center px-3 hover:text-accent hover:underline underline-offset-4"
         >
           {t.nav.cv}
         </a>
@@ -47,15 +46,15 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-page">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:bg-green focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-page"
       >
         {t.nav.skip}
       </a>
       <nav className="wrap flex min-h-16 items-center justify-between gap-4">
-        <Link to="/" onClick={() => setIsOpen(false)} className="font-semibold tracking-tight hover:text-green">
+        <Link to="/" onClick={() => setIsOpen(false)} className="font-semibold tracking-tight hover:text-accent">
           Fabrizzio Sana
         </Link>
 
@@ -67,7 +66,7 @@ export function Navbar() {
             onClick={() => setLanguage(other)}
             aria-label={t.nav.switchLanguage}
             title={t.nav.switchLanguage}
-            className="min-h-11 px-3 font-semibold text-green hover:underline underline-offset-4"
+            className="min-h-11 px-3 font-semibold text-accent hover:underline underline-offset-4"
           >
             {other === 'en' ? 'English' : 'Español'}
           </button>

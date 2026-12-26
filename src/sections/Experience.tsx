@@ -13,7 +13,7 @@ export function Experience() {
             <p className="text-soft md:pt-0.5">{entry.period[language]}</p>
             <div className="max-w-[42rem]">
               <h3 className="text-xl">{entry.role[language]}</h3>
-              <p className="mt-1 font-medium text-green">{entry.place[language]}</p>
+              <p className="mt-1 font-medium text-accent">{entry.place[language]}</p>
               <ul className="mt-3 space-y-2">
                 {entry.highlights.map((item) => (
                   <li key={item.es}>{item[language]}</li>

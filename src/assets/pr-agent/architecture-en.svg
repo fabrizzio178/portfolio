@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#4d5f55"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="#aab3c0"/>
     </marker>
     <marker id="arrow-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#a85a00"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="#e6bd7a"/>
     </marker>
   </defs>
 
-  <rect width="1100" height="520" rx="0" fill="#eef3f0"/>
+  <rect width="1100" height="520" rx="0" fill="#1c2027"/>
 
-  <g fill="none" stroke="#4d5f55" stroke-width="1.5" marker-end="url(#arrow)">
+  <g fill="none" stroke="#aab3c0" stroke-width="1.5" marker-end="url(#arrow)">
     <path d="M130 170 H158"/>
     <path d="M270 170 H298"/>
     <path d="M420 170 H458"/>
@@ -24,22 +24,22 @@
     <path d="M360 190 V325 H720 V192" stroke-dasharray="5 5"/>
     <path d="M865 310 V368"/>
   </g>
-  <g fill="none" stroke="#a85a00" stroke-width="1.5" marker-end="url(#arrow-human)">
+  <g fill="none" stroke="#e6bd7a" stroke-width="1.5" marker-end="url(#arrow-human)">
     <path d="M865 190 V268"/>
     <path d="M940 390 H1015 V192"/>
   </g>
 
-  <g font-size="12" fill="#4d5f55">
+  <g font-size="12" fill="#aab3c0">
     <text x="540" y="318" text-anchor="middle">docs only: no reviewer runs</text>
     <text x="940" y="204" text-anchor="middle" font-size="12">below HIGH</text>
   </g>
-  <g font-size="12" fill="#8f4c00">
+  <g font-size="12" fill="#e6bd7a">
     <text x="873" y="234">HIGH</text>
     <text x="1023" y="300">approved</text>
     <text x="1023" y="315">or rejected</text>
   </g>
 
-  <g stroke="#a9b9b0" stroke-width="1.5" fill="#ffffff">
+  <g stroke="#5a6575" stroke-width="1.5" fill="#252a33">
     <rect x="20" y="150" width="110" height="40" rx="20"/>
     <rect x="160" y="150" width="110" height="40" rx="4"/>
     <rect x="300" y="150" width="120" height="40" rx="4"/>
@@ -50,12 +50,12 @@
     <rect x="960" y="150" width="110" height="40" rx="4"/>
     <rect x="790" y="270" width="150" height="40" rx="4"/>
   </g>
-  <g stroke="#a85a00" stroke-width="1.5" fill="#ffffff">
+  <g stroke="#e6bd7a" stroke-width="1.5" fill="#252a33">
     <rect x="810" y="150" width="110" height="40" rx="4"/>
     <rect x="790" y="370" width="150" height="40" rx="4" stroke-dasharray="6 4"/>
   </g>
 
-  <g font-size="14" fill="#14231b" text-anchor="middle">
+  <g font-size="14" fill="#eceff3" text-anchor="middle">
     <text x="75" y="175">pull request</text>
     <text x="215" y="175">ingest</text>
     <text x="360" y="175">supervisor</text>
@@ -69,7 +69,7 @@
     <text x="865" y="395">human_review</text>
   </g>
 
-  <g font-size="12" fill="#4d5f55" text-anchor="middle">
+  <g font-size="12" fill="#aab3c0" text-anchor="middle">
     <text x="215" y="207">diff + repo config</text>
     <text x="360" y="143">routes by file type</text>
     <text x="540" y="52">ruff, no LLM</text>
@@ -78,14 +78,14 @@
     <text x="720" y="143">dedupe + rank</text>
     <text x="1015" y="143">summary + inline</text>
   </g>
-  <g font-size="12" fill="#8f4c00" text-anchor="middle">
+  <g font-size="12" fill="#e6bd7a" text-anchor="middle">
     <text x="865" y="427">interrupt(), graph suspended</text>
   </g>
 
   <g font-size="12">
-    <rect x="20" y="452" width="10" height="10" rx="2" fill="#4d5f55"/>
-    <text x="40" y="462" fill="#33443b">Job "analyze": runs the graph until interrupt() and uploads the SQLite checkpoint as an artifact.</text>
-    <rect x="20" y="478" width="10" height="10" rx="2" fill="#a85a00"/>
-    <text x="40" y="488" fill="#33443b">Job "approve": waits for a maintainer in a protected GitHub Environment, then resumes the same thread.</text>
+    <rect x="20" y="452" width="10" height="10" rx="2" fill="#aab3c0"/>
+    <text x="40" y="462" fill="#d3d9e1">Job "analyze": runs the graph until interrupt() and uploads the SQLite checkpoint as an artifact.</text>
+    <rect x="20" y="478" width="10" height="10" rx="2" fill="#e6bd7a"/>
+    <text x="40" y="488" fill="#d3d9e1">Job "approve": waits for a maintainer in a protected GitHub Environment, then resumes the same thread.</text>
   </g>
 </svg>
