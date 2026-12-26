@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useInView } from '../hooks/useInView';
 import { useTranslation } from '../i18n';
 
 type Phase = 'idle' | 'running' | 'waiting' | 'approved' | 'rejected';
@@ -16,26 +17,11 @@ const RUN_MS = 2600;
 
 export function ReviewRun() {
   const { t } = useTranslation();
-  const root = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>('idle');
+  const root = useInView<HTMLDivElement>((still) => setPhase(still ? 'waiting' : 'running'));
+  // After going back to the pause, focus returns to the first choice.
+  const [reopened, setReopened] = useState(false);
   const copy = t.run;
-
-  // Starts when it scrolls into view. Skips to the pause for reduced motion.
-  useEffect(() => {
-    const element = root.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setPhase((current) => (current === 'idle' ? (still ? 'waiting' : 'running') : current));
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (phase !== 'running') return;
@@ -77,7 +63,7 @@ export function ReviewRun() {
         </div>
         {phase === 'waiting' && (
           <div className="mt-5 flex flex-wrap gap-3">
-            <button type="button" onClick={() => setPhase('approved')} className="btn bg-accent text-page hover:bg-accent-strong">
+            <button type="button" autoFocus={reopened} onClick={() => setPhase('approved')} className="btn bg-accent text-page hover:bg-accent-strong">
               {copy.approve}
             </button>
             <button type="button" onClick={() => setPhase('rejected')} className="btn border border-field hover:border-ink hover:bg-raised">
@@ -90,7 +76,10 @@ export function ReviewRun() {
             <button
               type="button"
               autoFocus
-              onClick={() => setPhase('waiting')}
+              onClick={() => {
+                setReopened(true);
+                setPhase('waiting');
+              }}
               className="btn border border-field hover:border-ink hover:bg-raised"
             >
               {copy.again}

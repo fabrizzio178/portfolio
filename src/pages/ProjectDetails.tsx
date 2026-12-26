@@ -60,6 +60,8 @@ export default function ProjectDetails() {
         </header>
 
         <div className="wrap space-y-16 py-14 md:py-20">
+          {project.id === 'pr-review-agent' && <AgentDemo />}
+
           {embedUrl && (
             <iframe
               src={embedUrl}
@@ -71,7 +73,7 @@ export default function ProjectDetails() {
             />
           )}
 
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_16rem]">
             <div className="space-y-14">
               <section>
                 <h2 className="text-2xl md:text-3xl">{t.projectDetail.problem}</h2>
@@ -93,8 +95,6 @@ export default function ProjectDetails() {
               </ul>
             </aside>
           </div>
-
-          {project.id === 'pr-review-agent' && <AgentDemo />}
 
           {project.architecture && (
             <section>

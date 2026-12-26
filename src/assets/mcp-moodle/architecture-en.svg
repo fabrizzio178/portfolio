@@ -65,7 +65,7 @@
 
   <g font-size="12">
     <rect x="40" y="412" width="10" height="10" rx="2" fill="#aab3c0"/>
-    <text x="60" y="422" fill="#d3d9e1">Read-only by design: no automatic assignment submission, for academic integrity.</text>
+    <text x="60" y="422" fill="#d3d9e1">Read-only, except choosing a group or slot. It never submits assignments, for academic integrity.</text>
     <rect x="40" y="438" width="10" height="10" rx="2" fill="#e6bd7a"/>
     <text x="60" y="448" fill="#d3d9e1">A single write tool (choosing a group or exam slot), used only when the user asks explicitly.</text>
     <rect x="40" y="464" width="10" height="10" rx="2" fill="#aab3c0"/>

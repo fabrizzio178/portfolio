@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PipelineRun } from '../components/PipelineRun';
 import { ReviewRun } from '../components/ReviewRun';
 import { projects } from '../data/projects';
 import type { Project } from '../data/projects';
@@ -19,17 +20,10 @@ export function Projects() {
         </article>
 
         <article className="mt-20 grid gap-x-14 gap-y-8 md:mt-28 lg:grid-cols-[1.55fr_1fr] lg:items-center">
-          <Link to={`/project/${fintechNova.id}`} tabIndex={-1} aria-hidden="true" className="order-last lg:order-first">
-            <img
-              src={fintechNova.images[0].src}
-              alt=""
-              width={1327}
-              height={730}
-              loading="lazy"
-              className="h-auto w-full"
-            />
-          </Link>
           <Summary project={fintechNova} />
+          <div className="min-w-0 lg:order-first">
+            <PipelineRun />
+          </div>
         </article>
 
         <h3 className="mt-20 text-2xl md:mt-28 md:text-3xl">{t.projects.more}</h3>

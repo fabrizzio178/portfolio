@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 import { CV_URL } from '../data/links';
@@ -8,12 +8,15 @@ const SECTIONS = ['experience', 'projects', 'about', 'contact'] as const;
 export function Navbar() {
   const { language, setLanguage, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const other = language === 'es' ? 'en' : 'es';
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      menuButton.current?.focus();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -71,6 +74,7 @@ export function Navbar() {
             {other === 'en' ? 'English' : 'Español'}
           </button>
           <button
+            ref={menuButton}
             type="button"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"

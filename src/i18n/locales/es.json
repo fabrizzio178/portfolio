@@ -27,7 +27,7 @@
     "approve": "Aprobar y publicar",
     "reject": "No publicar",
     "approved": "Revisión publicada",
-    "approvedText": "El grafo sigue desde donde quedó, sin volver a llamar al modelo, y comenta cada línea del archivo.",
+    "approvedText": "La revisión sigue desde donde quedó, sin volver a llamar al modelo, y deja cada comentario en su línea.",
     "rejected": "Revisión retenida",
     "rejectedText": "El pull request solo dice que alguien leyó los hallazgos y eligió no publicarlos.",
     "again": "Volver a la pausa",
@@ -125,5 +125,45 @@
     "reject": "No publicar",
     "again": "Volver a la pausa",
     "more": "Ver las líneas que marcó"
+  },
+  "pipeline": {
+    "title": "Despliegue de una versión nueva",
+    "steps": {
+      "checks": [
+        "25 controles",
+        "Código, seguridad y tests"
+      ],
+      "images": [
+        "Imágenes",
+        "Se construyen y se escanean"
+      ],
+      "test": [
+        "Entorno de prueba",
+        "13 verificaciones"
+      ],
+      "approval": [
+        "Dos aprobaciones",
+        "Las da una persona"
+      ],
+      "production": [
+        "Producción",
+        "En AWS"
+      ]
+    },
+    "running": "Desplegando",
+    "done": [
+      "La versión nueva llegó a producción",
+      "Pasó las 13 verificaciones y tuvo las dos aprobaciones."
+    ],
+    "failing": [
+      "Una verificación falló",
+      "El despliegue se corta antes de llegar a producción."
+    ],
+    "back": [
+      "Volvió la versión anterior",
+      "El entorno de prueba sigue andando y producción nunca se enteró."
+    ],
+    "fail": "Desplegar con una falla",
+    "ok": "Desplegar sin fallas"
   }
 }

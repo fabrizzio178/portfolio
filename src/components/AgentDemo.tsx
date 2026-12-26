@@ -47,6 +47,8 @@ const severityStyle: Record<Severity, string> = {
 export function AgentDemo() {
   const { t } = useTranslation();
   const [decision, setDecision] = useState<Decision>('waiting');
+  // After going back to the pause, focus returns to the first choice.
+  const [reopened, setReopened] = useState(false);
   const published = decision === 'approved';
 
   return (
@@ -99,7 +101,7 @@ export function AgentDemo() {
                   ))}
                 </ul>
                 <div className="mt-5 grid gap-2">
-                  <button type="button" onClick={() => setDecision('approved')} className="btn bg-accent text-page hover:bg-accent-strong">
+                  <button type="button" autoFocus={reopened} onClick={() => setDecision('approved')} className="btn bg-accent text-page hover:bg-accent-strong">
                     {t.demo.approve}
                   </button>
                   <button type="button" onClick={() => setDecision('rejected')} className="btn border border-field hover:border-ink hover:bg-raised">
@@ -111,7 +113,10 @@ export function AgentDemo() {
               <button
                 type="button"
                 autoFocus
-                onClick={() => setDecision('waiting')}
+                onClick={() => {
+                  setReopened(true);
+                  setDecision('waiting');
+                }}
                 className="btn mt-5 border border-field hover:border-ink hover:bg-raised"
               >
                 {t.demo.again}

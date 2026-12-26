@@ -53,6 +53,16 @@ for (const project of projects) {
   html = setMeta(html, 'name', 'twitter:description', description);
   html = setMeta(html, 'name', 'twitter:image', image);
 
+  html = replaceTag(
+    html,
+    /<noscript>[\s\S]*?<\/noscript>/,
+    () =>
+      `<noscript><h1>${escapeAttr(project.title.es)}</h1>${[description, project.problem.es, project.solution.es]
+        .flatMap((text) => text.split('\n\n'))
+        .map((text) => `<p>${escapeAttr(text)}</p>`)
+        .join('')}<p><a href="/">Fabrizzio Sana</a></p></noscript>`,
+  );
+
   await readFile(`${DIST}/og/${project.id}.jpg`).catch(() => {
     throw new Error(`Missing preview image: public/og/${project.id}.jpg`);
   });
@@ -60,6 +70,12 @@ for (const project of projects) {
   await mkdir(`${DIST}/project/${project.id}`, { recursive: true });
   await writeFile(`${DIST}/project/${project.id}/index.html`, html);
 }
+
+// Vercel serves this file, with a 404 status, for any address that does not exist.
+await writeFile(
+  `${DIST}/404.html`,
+  replaceTag(template, /<link rel="canonical" href="[^"]*" \/>/, '<meta name="robots" content="noindex" />'),
+);
 
 const urls = ['/', ...projects.map((project) => `/project/${project.id}`)];
 await writeFile(

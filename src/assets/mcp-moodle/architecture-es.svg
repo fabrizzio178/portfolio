@@ -65,7 +65,7 @@
 
   <g font-size="12">
     <rect x="40" y="412" width="10" height="10" rx="2" fill="#aab3c0"/>
-    <text x="60" y="422" fill="#d3d9e1">Solo lectura por diseño: sin entrega automática de tareas, por integridad académica.</text>
+    <text x="60" y="422" fill="#d3d9e1">Solo lectura, salvo elegir grupo o turno. No entrega tareas, por integridad académica.</text>
     <rect x="40" y="438" width="10" height="10" rx="2" fill="#e6bd7a"/>
     <text x="60" y="448" fill="#d3d9e1">Una única tool de escritura (elegir grupo o turno), usada solo si el usuario lo pide explícitamente.</text>
     <rect x="40" y="464" width="10" height="10" rx="2" fill="#aab3c0"/>

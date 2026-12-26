@@ -27,7 +27,7 @@
     "approve": "Approve and publish",
     "reject": "Don't publish",
     "approved": "Review published",
-    "approvedText": "The graph resumes where it stopped, without calling the model again, and comments on each line of the file.",
+    "approvedText": "The review picks up where it stopped, without calling the model again, and leaves each comment on its line.",
     "rejected": "Review withheld",
     "rejectedText": "The pull request only says that someone read the findings and chose not to publish them.",
     "again": "Back to the pause",
@@ -125,5 +125,45 @@
     "reject": "Don’t publish",
     "again": "Back to the pause",
     "more": "See the lines it flagged"
+  },
+  "pipeline": {
+    "title": "Deploying a new version",
+    "steps": {
+      "checks": [
+        "25 checks",
+        "Code, security and tests"
+      ],
+      "images": [
+        "Images",
+        "Built and scanned"
+      ],
+      "test": [
+        "Test environment",
+        "13 checks over HTTPS"
+      ],
+      "approval": [
+        "Two approvals",
+        "Given by a person"
+      ],
+      "production": [
+        "Production",
+        "On AWS"
+      ]
+    },
+    "running": "Deploying",
+    "done": [
+      "The new version reached production",
+      "It passed all 13 checks and got both approvals."
+    ],
+    "failing": [
+      "A check failed",
+      "The deploy stops before it reaches production."
+    ],
+    "back": [
+      "The previous version is back",
+      "The test environment keeps working and production never noticed."
+    ],
+    "fail": "Deploy with a failure",
+    "ok": "Deploy without failures"
   }
 }
